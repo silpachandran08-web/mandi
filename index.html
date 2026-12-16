@@ -71,11 +71,12 @@
       box-sizing: border-box;
     }
 
+    html,
     body {
       background-color: var(--bg-void);
       color: #F6F0E6;
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     html[dir="rtl"] body {
@@ -154,8 +155,8 @@
       transform-style: preserve-3d;
       will-change: transform;
       position: relative;
-      width: 340px;
-      height: 340px;
+      width: min(76vw, 300px);
+      height: min(76vw, 300px);
     }
 
     @media (min-width: 640px) {
@@ -457,16 +458,35 @@
     /* =====================================================================
        HERO CINEMATIC IMPACT REVEAL (PURE VIDEO -> DUAL-SIDE ENTRANCE AT 5.45s)
        ===================================================================== */
+    #hero {
+      min-height: 100svh;
+      overflow-x: clip;
+    }
+
     #hero-video {
-      transition: transform 1600ms cubic-bezier(0.16, 1, 0.3, 1),
-                  filter 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 1400ms cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 1200ms cubic-bezier(0.16, 1, 0.3, 1);
       transform: scale(1.0);
       filter: brightness(0.98) contrast(1.04);
       backface-visibility: hidden;
     }
-    #hero.hero-revealed #hero-video {
-      transform: scale(1.0);
-      filter: brightness(0.78) contrast(1.05);
+
+    @media (min-width: 1024px) {
+      #hero.hero-revealed #hero-video {
+        transform: scale(1.0);
+        filter: brightness(0.78) contrast(1.05);
+      }
+    }
+
+    /* Mobile cinema stage: centers full 16:9 uncropped video during intro, then glides up cleanly when text enters */
+    @media (max-width: 1023px) {
+      #hero-video-stage {
+        transition: transform 1050ms cubic-bezier(0.16, 1, 0.3, 1);
+        transform: translate3d(0, 14svh, 0);
+      }
+      #hero.hero-revealed #hero-video-stage {
+        transform: translate3d(0, 0, 0);
+      }
     }
 
     #hero-scrim-sides {
@@ -501,27 +521,35 @@
       animation: impactBloom 1500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Dual-side staggered choreography */
+    /* Dual-side staggered choreography (compact slide on phones, expansive sweep on desktop) */
     .hero-from-left,
     .hero-from-right,
     .hero-from-bottom {
       opacity: 0;
-      filter: blur(8px);
+      filter: blur(6px);
       pointer-events: none;
       will-change: transform, opacity, filter;
       transition:
-        transform 1150ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms),
-        opacity 920ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms),
-        filter 1050ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms);
+        transform 1050ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms),
+        opacity 880ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms),
+        filter 950ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms);
     }
     .hero-from-left {
-      transform: translate3d(-110px, 0, 0);
+      transform: translate3d(-48px, 0, 0);
     }
     .hero-from-right {
-      transform: translate3d(110px, 0, 0);
+      transform: translate3d(48px, 0, 0);
+    }
+    @media (min-width: 1024px) {
+      .hero-from-left {
+        transform: translate3d(-110px, 0, 0);
+      }
+      .hero-from-right {
+        transform: translate3d(110px, 0, 0);
+      }
     }
     .hero-from-bottom {
-      transform: translate3d(0, 28px, 0);
+      transform: translate3d(0, 24px, 0);
       filter: blur(4px);
     }
 
@@ -595,15 +623,15 @@
   <div class="film-grain" aria-hidden="true"></div>
 
   <!-- =======================================================================
-       TOP NAVIGATION BAR
+       TOP NAVIGATION BAR + MOBILE LUXURY DRAWER
        ======================================================================= -->
   <header id="site-header" class="header-intro-veiled fixed top-0 inset-x-0 z-50 transition-all duration-700 border-b border-transparent">
-    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#hero" class="flex items-center gap-3.5 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-saffron-400 rounded-sm">
-        <span class="w-10 h-10 rounded-full border border-saffron-500/50 bg-obsidian-900/80 text-saffron-300 flex items-center justify-center font-arabicDisplay text-xl shadow-[0_0_24px_-6px_rgba(201,151,70,0.5)] group-hover:border-saffron-300 transition-colors" aria-hidden="true">ص</span>
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#hero" class="flex items-center gap-2.5 sm:gap-3.5 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-saffron-400 rounded-sm shrink-0">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-saffron-500/50 bg-obsidian-900/80 text-saffron-300 flex items-center justify-center font-arabicDisplay text-lg sm:text-xl shadow-[0_0_24px_-6px_rgba(201,151,70,0.5)] group-hover:border-saffron-300 transition-colors" aria-hidden="true">ص</span>
         <div class="flex flex-col">
-          <span class="font-display text-2xl tracking-[0.14em] text-parchment-100 leading-none" data-i18n="brandName">SAHA · صحة</span>
-          <span class="font-mono text-[10px] tracking-[0.26em] text-saffron-400/90 uppercase mt-1" data-i18n="brandSub">RIYADH TANNOUR HOUSE</span>
+          <span class="font-display text-lg sm:text-2xl tracking-[0.12em] sm:tracking-[0.14em] text-parchment-100 leading-none" data-i18n="brandName">SAHA · صحة</span>
+          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.26em] text-saffron-400/90 uppercase mt-0.5 sm:mt-1" data-i18n="brandSub">RIYADH TANNOUR HOUSE</span>
         </div>
       </a>
 
@@ -615,48 +643,63 @@
         <a href="#feedback" class="text-xs uppercase tracking-[0.2em] text-parchment-300 hover:text-saffron-300 transition-colors" data-i18n="navFeedback">Guest Voices</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <button id="lang-toggle" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-saffron-500/35 bg-obsidian-900/75 backdrop-blur-md text-parchment-100 text-xs tracking-[0.14em] uppercase hover:border-saffron-400 hover:text-saffron-300 transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-saffron-400">
-          <span class="material-symbols-outlined text-[16px] text-saffron-400" aria-hidden="true">translate</span>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="lang-toggle" type="button" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 min-h-[40px] rounded-full border border-saffron-500/35 bg-obsidian-900/80 backdrop-blur-md text-parchment-100 text-[11px] sm:text-xs tracking-[0.12em] uppercase hover:border-saffron-400 hover:text-saffron-300 transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-saffron-400">
+          <span class="material-symbols-outlined text-[15px] sm:text-[16px] text-saffron-400" aria-hidden="true">translate</span>
           <span id="lang-label">العربية</span>
         </button>
+
+        <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-saffron-500/35 bg-obsidian-900/80 backdrop-blur-md text-saffron-300 hover:border-saffron-300 transition-colors">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
       </div>
+    </div>
+
+    <!-- Mobile Slide-Down Navigation Panel -->
+    <div id="mobile-nav-drawer" hidden class="lg:hidden glass-obsidian border-b border-saffron-500/20 px-5 py-5">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+        <a href="#exploded-stage" class="mobile-nav-link py-3 px-3 rounded-xl text-sm uppercase tracking-[0.18em] text-parchment-100 hover:bg-obsidian-800/80 hover:text-saffron-300 transition-colors" data-i18n="navExploded">3D Anatomy</a>
+        <a href="#craft" class="mobile-nav-link py-3 px-3 rounded-xl text-sm uppercase tracking-[0.18em] text-parchment-200 hover:bg-obsidian-800/80 hover:text-saffron-300 transition-colors" data-i18n="navCraft">Tannour Craft</a>
+        <a href="#menu" class="mobile-nav-link py-3 px-3 rounded-xl text-sm uppercase tracking-[0.18em] text-parchment-200 hover:bg-obsidian-800/80 hover:text-saffron-300 transition-colors" data-i18n="navMenu">The Menu</a>
+        <a href="#locations" class="mobile-nav-link py-3 px-3 rounded-xl text-sm uppercase tracking-[0.18em] text-parchment-200 hover:bg-obsidian-800/80 hover:text-saffron-300 transition-colors" data-i18n="navLocations">Sanctuaries</a>
+        <a href="#feedback" class="mobile-nav-link py-3 px-3 rounded-xl text-sm uppercase tracking-[0.18em] text-parchment-200 hover:bg-obsidian-800/80 hover:text-saffron-300 transition-colors" data-i18n="navFeedback">Guest Voices</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <!-- =======================================================================
          HERO: PURE CINEMA OPENING -> DUAL-SIDE ENTRANCE WHEN LAMB LANDS (5.45s)
+         RESPONSIVE MOBILE 16:9 UNCROPPED STAGE + DESKTOP FULL-BLEED CINEMA
          ======================================================================= -->
-    <section id="hero" class="relative min-h-[94vh] lg:min-h-screen flex items-end pb-14 pt-32 overflow-hidden bg-obsidian-950">
-      <!-- Real Local HD Plating & Saffron Cascade Film -->
-      <div class="absolute inset-0">
-        <video id="hero-video" autoplay loop muted playsinline preload="auto" poster="./assets/dish-royal-lamb-mandi.jpg" class="w-full h-full object-cover object-center">
-          <source src="./assets/video-4k/Saffron_rice_and_spices_cascading_ef88565e_4k.mp4" type="video/mp4" />
-          <source src="./Saffron_rice_and_spices_cascading_ef88565e.mp4" type="video/mp4" />
-        </video>
-
-        <!-- Whisper-soft edge frame visible during pure video opening -->
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-transparent to-obsidian-950/35 pointer-events-none"></div>
-
-        <!-- Symmetrical Dual-Side Reading Vignette (fades in ONLY after lamb lands so center platter stays radiant!) -->
-        <div id="hero-scrim-sides" class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(7,5,4,0.88) 0%, rgba(7,5,4,0.42) 28%, rgba(7,5,4,0.06) 50%, rgba(7,5,4,0.42) 72%, rgba(7,5,4,0.86) 100%), linear-gradient(180deg, rgba(7,5,4,0.58) 0%, transparent 26%, transparent 66%, rgba(7,5,4,0.95) 100%);"></div>
-
-        <!-- Golden Impact Shockwave Glow (fires on exact lamb touchdown) -->
+    <section id="hero" class="relative flex flex-col justify-between lg:justify-end pb-10 sm:pb-14 pt-16 sm:pt-20 lg:pt-32 bg-obsidian-950">
+      <!-- Ambient Embers & Impact Glow behind full Hero -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
         <div id="hero-impact-glow" class="absolute inset-0"></div>
+        <canvas id="ember-canvas" class="absolute inset-0 w-full h-full opacity-90" aria-hidden="true"></canvas>
+      </div>
 
-        <!-- Rising Samar Wood Embers Canvas -->
-        <canvas id="ember-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-90" aria-hidden="true"></canvas>
+      <!-- Responsive Video Cinema Stage:
+           - Mobile/Tablet (<1024px): Full uncropped 16:9 widescreen box feathered cleanly into obsidian!
+           - Desktop (>=1024px): Full-bleed edge-to-edge background canvas! -->
+      <div id="hero-video-stage" class="relative z-0 w-full aspect-video max-h-[52svh] sm:max-h-[56svh] lg:max-h-none lg:aspect-auto lg:absolute lg:inset-0 bg-obsidian-950 overflow-hidden">
+        <video id="hero-video" loop muted playsinline webkit-playsinline preload="auto" poster="./assets/dish-royal-lamb-mandi.jpg" class="w-full h-full object-contain sm:object-cover object-center"></video>
+
+        <!-- Seamless Top/Bottom Obsidian Feathering (blends 16:9 video invisibly into dark page on phones & desktop) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950/70 via-transparent to-obsidian-950 pointer-events-none lg:from-obsidian-950/35 lg:to-obsidian-950/75"></div>
+
+        <!-- Symmetrical Dual-Side Reading Vignette (desktop full-bleed framing after lamb lands) -->
+        <div id="hero-scrim-sides" class="hidden lg:block absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(7,5,4,0.88) 0%, rgba(7,5,4,0.42) 28%, rgba(7,5,4,0.06) 50%, rgba(7,5,4,0.42) 72%, rgba(7,5,4,0.86) 100%), linear-gradient(180deg, rgba(7,5,4,0.58) 0%, transparent 26%, transparent 66%, rgba(7,5,4,0.95) 100%);"></div>
       </div>
 
       <!-- Opening Act Pure-Cinema HUD (Progress Hairline + Discreet Skip Pill) -->
-      <div id="hero-intro-hud" class="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-8 pb-6 flex flex-col gap-3">
-        <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-4">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian-950/55 backdrop-blur-md border border-saffron-500/25">
+      <div id="hero-intro-hud" class="absolute inset-x-0 bottom-0 z-20 px-4 sm:px-8 pb-5 sm:pb-6 flex flex-col gap-3">
+        <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-obsidian-950/75 backdrop-blur-md border border-saffron-500/25">
             <span class="w-1.5 h-1.5 rounded-full bg-saffron-400 animate-pulse"></span>
-            <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-parchment-200" data-i18n="introPlating">PLATING IN PROGRESS · RIYADH</span>
+            <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.18em] sm:tracking-[0.22em] uppercase text-parchment-200" data-i18n="introPlating">PLATING IN PROGRESS · RIYADH</span>
           </div>
-          <button id="hero-skip-intro" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-obsidian-950/60 backdrop-blur-md border border-saffron-500/30 font-mono text-[10px] tracking-[0.2em] uppercase text-saffron-300 hover:border-saffron-300 hover:bg-obsidian-900/80 transition-colors">
+          <button id="hero-skip-intro" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] rounded-full bg-obsidian-950/75 backdrop-blur-md border border-saffron-500/35 font-mono text-[10px] tracking-[0.18em] uppercase text-saffron-300 hover:border-saffron-300 hover:bg-obsidian-900/90 transition-colors">
             <span data-i18n="skipIntro">Skip Intro</span>
             <span class="material-symbols-outlined text-[14px]" aria-hidden="true">fast_forward</span>
           </button>
@@ -666,44 +709,45 @@
         </div>
       </div>
 
-      <!-- Dual-Side Split Choreography Content (Center Platter Kept Visually Open!) -->
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+      <!-- Dual-Side Split Choreography Content (Below uncropped platter on mobile, framing open center on desktop!) -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 mt-4 sm:mt-6 lg:mt-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-6 items-end">
           <!-- LEFT WING: Glides in from the Left -->
-          <div class="lg:col-span-5 flex flex-col gap-5">
-            <div class="hero-from-left inline-flex items-center gap-3 w-fit" style="--hero-delay: 0ms;">
-              <span class="w-8 h-[1px] bg-saffron-400/85"></span>
-              <span class="font-mono text-[11px] tracking-[0.24em] text-saffron-300 uppercase" data-i18n="heroEyebrow">24.7136° N · RIYADH · 4-HOUR SAMAR TANNOUR</span>
+          <div class="lg:col-span-5 flex flex-col gap-3.5 sm:gap-5">
+            <div class="hero-from-left inline-flex items-center gap-2.5 w-fit" style="--hero-delay: 0ms;">
+              <span class="w-6 sm:w-8 h-[1px] bg-saffron-400/85"></span>
+              <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.18em] sm:tracking-[0.24em] text-saffron-300 uppercase" data-i18n="heroEyebrow">24.7136° N · RIYADH · 4-HOUR SAMAR TANNOUR</span>
             </div>
 
-            <h1 class="hero-from-left font-display font-light text-5xl sm:text-6xl lg:text-[72px] leading-[0.98] tracking-[-0.01em] text-parchment-100 text-balance drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]" style="--hero-delay: 140ms;" data-i18n="heroTitle">
+            <h1 class="hero-from-left font-display font-light text-4xl sm:text-6xl lg:text-[72px] leading-[1.0] tracking-[-0.01em] text-parchment-100 text-balance drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]" style="--hero-delay: 140ms;" data-i18n="heroTitle">
               The Architecture of Lamb Mandi
             </h1>
 
-            <div class="hero-from-left flex flex-wrap items-center gap-3.5 pt-2" style="--hero-delay: 300ms;">
-              <a href="#exploded-stage" class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-saffron-500 to-saffron-400 text-obsidian-950 font-medium text-xs uppercase tracking-[0.17em] shadow-[0_12px_36px_-10px_rgba(201,151,70,0.7)] hover:brightness-110 transition-all">
+            <div class="hero-from-left flex flex-wrap items-center gap-3 pt-1" style="--hero-delay: 300ms;">
+              <a href="#exploded-stage" class="group flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 px-5 sm:px-6 py-3.5 min-h-[46px] rounded-full bg-gradient-to-r from-saffron-500 to-saffron-400 text-obsidian-950 font-medium text-[11px] sm:text-xs uppercase tracking-[0.15em] shadow-[0_12px_36px_-10px_rgba(201,151,70,0.7)] hover:brightness-110 transition-all">
                 <span data-i18n="heroCtaPrimary">Explore 3D Anatomy</span>
-                <span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-y-0.5" aria-hidden="true">layers</span>
+                <span class="material-symbols-outlined text-[17px] transition-transform group-hover:translate-y-0.5" aria-hidden="true">layers</span>
               </a>
 
-              <a href="#craft" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-saffron-400/45 bg-obsidian-950/60 backdrop-blur-md text-parchment-100 text-xs uppercase tracking-[0.17em] hover:border-saffron-300 hover:bg-obsidian-900/85 transition-all">
-                <span class="material-symbols-outlined text-[18px] text-saffron-400" aria-hidden="true">play_circle</span>
+              <a href="#craft" class="flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 px-5 sm:px-6 py-3.5 min-h-[46px] rounded-full border border-saffron-400/45 bg-obsidian-950/70 backdrop-blur-md text-parchment-100 text-[11px] sm:text-xs uppercase tracking-[0.15em] hover:border-saffron-300 hover:bg-obsidian-900/85 transition-all">
+                <span class="material-symbols-outlined text-[17px] text-saffron-400" aria-hidden="true">play_circle</span>
                 <span data-i18n="heroCtaSecondary">Watch Tannour Craft</span>
               </a>
             </div>
           </div>
 
-          <!-- OPEN CENTER STAGE SPACER (Frames the steaming Lamb Mandi platter cleanly between both wings!) -->
+          <!-- OPEN CENTER STAGE SPACER (Frames the steaming Lamb Mandi platter cleanly between both wings on desktop!) -->
           <div class="hidden lg:block lg:col-span-3" aria-hidden="true"></div>
 
           <!-- RIGHT WING: Glides in Symmetrically from the Right -->
-          <div class="lg:col-span-4 flex flex-col lg:items-end gap-5">
-            <p class="hero-from-right text-sm sm:text-base text-parchment-200/95 lg:text-right rtl:lg:text-left leading-relaxed font-light drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)]" style="--hero-delay: 90ms;" data-i18n="heroSubtitle">
+          <div class="lg:col-span-4 flex flex-col lg:items-end gap-4 sm:gap-5">
+            <p class="hero-from-right text-sm sm:text-base text-parchment-200/90 lg:text-right rtl:lg:text-left leading-relaxed font-light drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)]" style="--hero-delay: 90ms;" data-i18n="heroSubtitle">
               Four slow-smoked hours beneath Riyadh desert Samar embers. Dissect every aromatic stratum of Saha’s signature platter in interactive 3D—from crimson Qassim saffron threads to hand-carved volcanic basalt.
             </p>
 
-            <div class="hero-from-right glass-obsidian brass-border rounded-2xl p-5 w-full max-w-xs hidden sm:flex flex-col gap-3" style="--hero-delay: 230ms;">
-              <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.18em] text-saffron-400">
+            <!-- Compact Mobile & Full Desktop Hearth Telemetry -->
+            <div class="hero-from-right glass-obsidian brass-border rounded-2xl p-4 sm:p-5 w-full lg:max-w-xs flex flex-col gap-2.5 sm:gap-3" style="--hero-delay: 230ms;">
+              <div class="flex items-center justify-between text-[10px] sm:text-[11px] font-mono tracking-[0.16em] text-saffron-400">
                 <span data-i18n="heroTelemetryLabel">LIVE HEARTH TELEMETRY</span>
                 <span class="inline-flex items-center gap-1.5">
                   <span class="w-1.5 h-1.5 rounded-full bg-ember-400 animate-pulse"></span>
@@ -711,25 +755,25 @@
                 </span>
               </div>
               <div class="gold-rule"></div>
-              <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="grid grid-cols-2 gap-3 pt-0.5">
                 <div>
-                  <span class="block font-mono text-[10px] tracking-[0.16em] text-parchment-400 uppercase" data-i18n="heroWoodLabel">EMBER WOOD</span>
-                  <span class="font-display text-xl text-parchment-100" data-i18n="heroWoodVal">Desert Samar</span>
+                  <span class="block font-mono text-[9px] sm:text-[10px] tracking-[0.14em] text-parchment-400 uppercase" data-i18n="heroWoodLabel">EMBER WOOD</span>
+                  <span class="font-display text-lg sm:text-xl text-parchment-100" data-i18n="heroWoodVal">Desert Samar</span>
                 </div>
                 <div>
-                  <span class="block font-mono text-[10px] tracking-[0.16em] text-parchment-400 uppercase" data-i18n="heroTimeLabel">PIT SEAL</span>
-                  <span class="font-display text-xl text-parchment-100" data-i18n="heroTimeVal">240 Minutes</span>
+                  <span class="block font-mono text-[9px] sm:text-[10px] tracking-[0.14em] text-parchment-400 uppercase" data-i18n="heroTimeLabel">PIT SEAL</span>
+                  <span class="font-display text-lg sm:text-xl text-parchment-100" data-i18n="heroTimeVal">240 Minutes</span>
                 </div>
               </div>
             </div>
 
             <div class="hero-from-right flex flex-wrap items-center gap-2.5" style="--hero-delay: 360ms;">
-              <button id="hero-replay-intro" type="button" aria-label="Replay lamb landing entrance" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-saffron-500/35 bg-obsidian-950/75 backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.15em] text-saffron-300 hover:border-saffron-300 hover:bg-obsidian-900 transition-colors">
+              <button id="hero-replay-intro" type="button" aria-label="Replay lamb landing entrance" class="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full border border-saffron-500/35 bg-obsidian-950/75 backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.14em] text-saffron-300 hover:border-saffron-300 hover:bg-obsidian-900 transition-colors">
                 <span class="material-symbols-outlined text-[15px]" aria-hidden="true">replay</span>
                 <span data-i18n="replayIntro">Replay Intro</span>
               </button>
 
-              <button id="hero-video-toggle" type="button" aria-label="Pause or play background film" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-saffron-500/30 bg-obsidian-950/75 backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.15em] text-parchment-200 hover:border-saffron-400 hover:text-saffron-300 transition-colors">
+              <button id="hero-video-toggle" type="button" aria-label="Pause or play background film" class="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full border border-saffron-500/30 bg-obsidian-950/75 backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.14em] text-parchment-200 hover:border-saffron-400 hover:text-saffron-300 transition-colors">
                 <span id="hero-video-icon" class="material-symbols-outlined text-[15px] text-saffron-400" aria-hidden="true">pause</span>
                 <span id="hero-video-label" data-i18n="pauseFilm">Pause Film</span>
               </button>
@@ -738,9 +782,9 @@
         </div>
 
         <!-- Bottom Scroll Cue (Glides gently up after both side wings settle) -->
-        <div class="hero-from-bottom mt-10 flex justify-center" style="--hero-delay: 540ms;">
-          <a href="#exploded-stage" aria-label="Scroll to 3D Exploded View" class="flex flex-col items-center gap-2 text-parchment-300 hover:text-saffron-300 transition-colors">
-            <span class="font-mono text-[10px] tracking-[0.28em] uppercase" data-i18n="scrollCue">DESCEND INTO THE PLATTER</span>
+        <div class="hero-from-bottom mt-7 sm:mt-10 flex justify-center" style="--hero-delay: 540ms;">
+          <a href="#exploded-stage" aria-label="Scroll to 3D Exploded View" class="flex flex-col items-center gap-1.5 text-parchment-300 hover:text-saffron-300 transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.24em] uppercase" data-i18n="scrollCue">DESCEND INTO THE PLATTER</span>
             <span class="material-symbols-outlined text-lg animate-scroll-cue text-saffron-400" aria-hidden="true">keyboard_double_arrow_down</span>
           </a>
         </div>
@@ -767,24 +811,24 @@
           </div>
 
           <!-- Precision 3D Controls Console -->
-          <div class="lg:col-span-6 glass-obsidian brass-border rounded-2xl p-5 flex flex-col gap-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-obsidian-950/90 border border-saffron-500/20">
-                <button id="btn-mode-exploded" type="button" class="mode-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-saffron-500 to-saffron-400 text-obsidian-950 font-medium text-xs uppercase tracking-[0.12em] transition-all">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers</span>
-                  <span data-i18n="btnExploded">Exploded 3D</span>
+          <div class="lg:col-span-6 glass-obsidian brass-border rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2 sm:gap-3">
+              <div class="flex-1 sm:flex-initial grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-full bg-obsidian-950/90 border border-saffron-500/20">
+                <button id="btn-mode-exploded" type="button" class="mode-btn inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-saffron-500 to-saffron-400 text-obsidian-950 font-medium text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.12em] transition-all">
+                  <span class="material-symbols-outlined text-[15px] sm:text-[16px]" aria-hidden="true">layers</span>
+                  <span class="truncate" data-i18n="btnExploded">Exploded 3D</span>
                 </button>
-                <button id="btn-mode-assembled" type="button" class="mode-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-xs uppercase tracking-[0.12em] transition-all">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restaurant</span>
-                  <span data-i18n="btnAssembled">Assembled</span>
+                <button id="btn-mode-assembled" type="button" class="mode-btn inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.12em] transition-all">
+                  <span class="material-symbols-outlined text-[15px] sm:text-[16px]" aria-hidden="true">restaurant</span>
+                  <span class="truncate" data-i18n="btnAssembled">Assembled</span>
                 </button>
-                <button id="btn-mode-film" type="button" class="mode-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-xs uppercase tracking-[0.12em] transition-all">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">movie</span>
-                  <span data-i18n="btnFilm">Plating Film</span>
+                <button id="btn-mode-film" type="button" class="mode-btn inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.12em] transition-all">
+                  <span class="material-symbols-outlined text-[15px] sm:text-[16px]" aria-hidden="true">movie</span>
+                  <span class="truncate" data-i18n="btnFilm">Plating Film</span>
                 </button>
               </div>
 
-              <button id="btn-reset-3d" type="button" aria-label="Reset 3D view" title="Reset 3D angle & separation" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-saffron-500/30 bg-obsidian-800 text-saffron-300 hover:border-saffron-300 hover:bg-obsidian-700 transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-saffron-400">
+              <button id="btn-reset-3d" type="button" aria-label="Reset 3D view" title="Reset 3D angle & separation" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full border border-saffron-500/30 bg-obsidian-800 text-saffron-300 hover:border-saffron-300 hover:bg-obsidian-700 transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-saffron-400">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">3d_rotation</span>
               </button>
             </div>
@@ -800,7 +844,7 @@
         <!-- Main 3D Platter Stage + Architectural Inspector -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <!-- LEFT: Interactive 3D Isometric Stage -->
-          <div id="stage-viewport" class="lg:col-span-7 stage-3d-viewport brass-border rounded-3xl relative min-h-[540px] sm:min-h-[620px] flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing">
+          <div id="stage-viewport" class="lg:col-span-7 stage-3d-viewport brass-border rounded-3xl relative min-h-[420px] sm:min-h-[600px] flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing">
             <!-- Architectural Corner Hairlines -->
             <div class="absolute top-4 left-4 w-5 h-5 border-t border-l border-saffron-500/40 pointer-events-none"></div>
             <div class="absolute top-4 right-4 w-5 h-5 border-t border-r border-saffron-500/40 pointer-events-none"></div>
@@ -884,10 +928,7 @@
             <!-- LIVE PLATING FILM OVERLAY (Shown when "Plating Film" mode is active) -->
             <div id="plating-film-overlay" class="is-hidden absolute inset-0 z-40 bg-obsidian-950/95 flex flex-col items-center justify-center p-6">
               <div class="relative w-full max-w-xl aspect-video rounded-2xl overflow-hidden brass-border shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)]">
-                <video id="stage-plating-video" loop muted playsinline class="w-full h-full object-cover">
-                  <source src="./assets/video-4k/Saffron_rice_and_spices_cascading_ef88565e_4k.mp4" type="video/mp4" />
-                  <source src="./Saffron_rice_and_spices_cascading_ef88565e.mp4" type="video/mp4" />
-                </video>
+                <video id="stage-plating-video" loop muted playsinline webkit-playsinline preload="none" poster="./assets/dish-royal-lamb-mandi.jpg" class="w-full h-full object-cover"></video>
                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-transparent to-transparent pointer-events-none"></div>
                 <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
                   <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-saffron-300" data-i18n="livePlatingCaption">LIVE SERVICE · LAYER-BY-LAYER PLATING</span>
@@ -993,12 +1034,9 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
           <!-- Study 01 -->
-          <article data-cinema-video="./assets/video-4k/Saffron_rice_and_spices_cascading_b275b524_4k.mp4" data-cinema-title-en="Cascading Saffron &amp; Whole Spice" data-cinema-title-ar="انسياب أرز الزعفران والبهارات الكاملة" class="cinema-trigger group cursor-pointer rounded-2xl overflow-hidden bg-obsidian-900 brass-border-hover flex flex-col">
+          <article data-cinema-video="./assets/video-web/Saffron_rice_and_spices_cascading_b275b524_1080p.mp4" data-cinema-title-en="Cascading Saffron &amp; Whole Spice" data-cinema-title-ar="انسياب أرز الزعفران والبهارات الكاملة" class="cinema-trigger group cursor-pointer rounded-2xl overflow-hidden bg-obsidian-900 brass-border-hover flex flex-col">
             <div class="relative aspect-[16/11] overflow-hidden bg-obsidian-950">
-              <video autoplay loop muted playsinline class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                <source src="./assets/video-4k/Saffron_rice_and_spices_cascading_b275b524_4k.mp4" type="video/mp4" />
-                <source src="./Saffron_rice_and_spices_cascading_b275b524.mp4" type="video/mp4" />
-              </video>
+              <video loop muted playsinline webkit-playsinline preload="none" poster="./assets/dish-royal-lamb-mandi.jpg" data-src="./assets/video-web/Saffron_rice_and_spices_cascading_b275b524_1080p.mp4" class="lazy-craft-video w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></video>
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-obsidian-950/20"></div>
               <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian-950/80 border border-saffron-500/30 font-mono text-[10px] tracking-[0.18em] text-saffron-300 uppercase">01 · GRAIN</div>
               <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-obsidian-950/80 border border-saffron-400/40 flex items-center justify-center text-saffron-300 opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all">
@@ -1014,12 +1052,9 @@
           </article>
 
           <!-- Study 02 -->
-          <article data-cinema-video="./assets/video-4k/Fork_pressing_into_roasted_lamb_6810e614_4k.mp4" data-cinema-title-en="Four-Hour Fall-Off-The-Bone Yield" data-cinema-title-ar="طراوة اللحم بعد أربع ساعات في التنور" class="cinema-trigger group cursor-pointer rounded-2xl overflow-hidden bg-obsidian-900 brass-border-hover flex flex-col">
+          <article data-cinema-video="./assets/video-web/Fork_pressing_into_roasted_lamb_6810e614_1080p.mp4" data-cinema-title-en="Four-Hour Fall-Off-The-Bone Yield" data-cinema-title-ar="طراوة اللحم بعد أربع ساعات في التنور" class="cinema-trigger group cursor-pointer rounded-2xl overflow-hidden bg-obsidian-900 brass-border-hover flex flex-col">
             <div class="relative aspect-[16/11] overflow-hidden bg-obsidian-950">
-              <video autoplay loop muted playsinline class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                <source src="./assets/video-4k/Fork_pressing_into_roasted_lamb_6810e614_4k.mp4" type="video/mp4" />
-                <source src="./Fork_pressing_into_roasted_lamb_6810e614.mp4" type="video/mp4" />
-              </video>
+              <video loop muted playsinline webkit-playsinline preload="none" poster="./assets/dish-steaming-lamb.jpg" data-src="./assets/video-web/Fork_pressing_into_roasted_lamb_6810e614_1080p.mp4" class="lazy-craft-video w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></video>
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-obsidian-950/20"></div>
               <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian-950/80 border border-saffron-500/30 font-mono text-[10px] tracking-[0.18em] text-saffron-300 uppercase">02 · YIELD</div>
               <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-obsidian-950/80 border border-saffron-400/40 flex items-center justify-center text-saffron-300 opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all">
@@ -1035,12 +1070,9 @@
           </article>
 
           <!-- Study 03 -->
-          <article data-cinema-video="./assets/video-4k/Roasted_lamb_and_Mandi_rice_b27c8779_4k.mp4" data-cinema-title-en="Samar Ember Steam &amp; Table Finish" data-cinema-title-ar="بخار جمر السمر وتقديم المائدة" class="cinema-trigger group cursor-pointer rounded-2xl overflow-hidden bg-obsidian-900 brass-border-hover flex flex-col">
+          <article data-cinema-video="./assets/video-web/Roasted_lamb_and_Mandi_rice_b27c8779_1080p.mp4" data-cinema-title-en="Samar Ember Steam &amp; Table Finish" data-cinema-title-ar="بخار جمر السمر وتقديم المائدة" class="cinema-trigger group cursor-pointer rounded-2xl overflow-hidden bg-obsidian-900 brass-border-hover flex flex-col">
             <div class="relative aspect-[16/11] overflow-hidden bg-obsidian-950">
-              <video autoplay loop muted playsinline class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                <source src="./assets/video-4k/Roasted_lamb_and_Mandi_rice_b27c8779_4k.mp4" type="video/mp4" />
-                <source src="./Roasted_lamb_and_Mandi_rice_b27c8779.mp4" type="video/mp4" />
-              </video>
+              <video loop muted playsinline webkit-playsinline preload="none" poster="./assets/dish-steaming-lamb.jpg" data-src="./assets/video-web/Roasted_lamb_and_Mandi_rice_b27c8779_1080p.mp4" class="lazy-craft-video w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"></video>
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-obsidian-950/20"></div>
               <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian-950/80 border border-saffron-500/30 font-mono text-[10px] tracking-[0.18em] text-saffron-300 uppercase">03 · EMBER</div>
               <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-obsidian-950/80 border border-saffron-400/40 flex items-center justify-center text-saffron-300 opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all">
@@ -1135,14 +1167,14 @@
 
         <!-- Category Tabs -->
         <div class="flex flex-col gap-8 reveal">
-          <div role="tablist" aria-label="Menu categories" class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-obsidian-950 border border-saffron-500/20 w-fit">
-            <button role="tab" id="tab-mandi" aria-selected="true" aria-controls="panel-mandi" tabindex="0" class="menu-tab px-5 py-2.5 rounded-full bg-gradient-to-r from-saffron-500 to-saffron-400 text-obsidian-950 font-medium text-xs uppercase tracking-[0.15em] transition-all">
+          <div role="tablist" aria-label="Menu categories" class="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1.5 rounded-full bg-obsidian-950 border border-saffron-500/20 w-full sm:w-fit">
+            <button role="tab" id="tab-mandi" aria-selected="true" aria-controls="panel-mandi" tabindex="0" class="menu-tab px-2.5 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-saffron-500 to-saffron-400 text-obsidian-950 font-medium text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.15em] transition-all text-center">
               <span data-i18n="tabMandi">Signature Mandi</span>
             </button>
-            <button role="tab" id="tab-haneeth" aria-selected="false" aria-controls="panel-haneeth" tabindex="-1" class="menu-tab px-5 py-2.5 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-xs uppercase tracking-[0.15em] transition-all">
+            <button role="tab" id="tab-haneeth" aria-selected="false" aria-controls="panel-haneeth" tabindex="-1" class="menu-tab px-2.5 sm:px-5 py-2.5 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.15em] transition-all text-center">
               <span data-i18n="tabHaneeth">Haneeth &amp; Madhbi</span>
             </button>
-            <button role="tab" id="tab-sides" aria-selected="false" aria-controls="panel-sides" tabindex="-1" class="menu-tab px-5 py-2.5 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-xs uppercase tracking-[0.15em] transition-all">
+            <button role="tab" id="tab-sides" aria-selected="false" aria-controls="panel-sides" tabindex="-1" class="menu-tab px-2.5 sm:px-5 py-2.5 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-[10px] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.15em] transition-all text-center">
               <span data-i18n="tabSides">Sides &amp; Sweets</span>
             </button>
           </div>
@@ -1434,10 +1466,37 @@
       let currentLang = 'en';
 
       /* ---------------------------------------------------------------------
-         1. STICKY HEADER GLASS TRANSITION
+         1. STICKY HEADER GLASS TRANSITION + MOBILE NAVIGATION DRAWER
          --------------------------------------------------------------------- */
       const header = document.getElementById('site-header');
       const heroSection = document.getElementById('hero');
+      const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+      const closeMobileMenu = () => {
+        if (!mobileNavDrawer || !mobileMenuToggle) return;
+        mobileNavDrawer.hidden = true;
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        if (mobileMenuIcon) mobileMenuIcon.textContent = 'menu';
+      };
+
+      if (mobileMenuToggle && mobileNavDrawer) {
+        mobileMenuToggle.addEventListener('click', () => {
+          const willOpen = mobileNavDrawer.hidden;
+          mobileNavDrawer.hidden = !willOpen;
+          mobileMenuToggle.setAttribute('aria-expanded', String(willOpen));
+          if (mobileMenuIcon) mobileMenuIcon.textContent = willOpen ? 'close' : 'menu';
+          if (willOpen) {
+            header.classList.add('glass-obsidian', 'border-saffron-500/20');
+            header.classList.remove('header-intro-veiled', 'border-transparent');
+          }
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', closeMobileMenu);
+        });
+      }
+
       const updateHeader = () => {
         if (window.scrollY > 36) {
           header.classList.add('glass-obsidian', 'border-saffron-500/20');
@@ -1445,7 +1504,7 @@
         } else {
           header.classList.remove('glass-obsidian', 'border-saffron-500/20');
           header.classList.add('border-transparent');
-          if (heroSection && !heroSection.classList.contains('hero-revealed')) {
+          if (heroSection && !heroSection.classList.contains('hero-revealed') && (!mobileNavDrawer || mobileNavDrawer.hidden)) {
             header.classList.add('header-intro-veiled');
           }
         }
@@ -1454,9 +1513,14 @@
       updateHeader();
 
       /* ---------------------------------------------------------------------
-         2. HERO LAMB-IMPACT CHOREOGRAPHY (5.45s) + SAMAR EMBER CANVAS
+         2. ZERO-STUTTER ADAPTIVE HERO VIDEO + LAMB-IMPACT CHOREOGRAPHY (5.45s)
          --------------------------------------------------------------------- */
       const LAMB_LANDING_TIME = 5.45; // Exact frame where roasted lamb lands on the saffron Mandi rice
+      const isCompactDevice = window.innerWidth <= 820;
+      const adaptiveHeroSrc = isCompactDevice
+        ? './assets/video-web/hero_mobile_720p.mp4'
+        : './assets/video-web/hero_desktop_1080p.mp4';
+
       const heroVideo = document.getElementById('hero-video');
       const heroVideoToggle = document.getElementById('hero-video-toggle');
       const heroVideoIcon = document.getElementById('hero-video-icon');
@@ -1466,6 +1530,7 @@
       const heroReplayBtn = document.getElementById('hero-replay-intro');
 
       let heroRevealed = false;
+      let heroPlaybackStarted = false;
       let spawnImpactBurst = () => {};
 
       function revealHero(withImpactPulse = true) {
@@ -1482,6 +1547,19 @@
           void heroSection.offsetWidth; // Force reflow so pulse can replay cleanly
           heroSection.classList.add('hero-impact-pulse');
           spawnImpactBurst();
+        }
+      }
+
+      function startHeroSmoothly() {
+        if (!heroVideo || heroPlaybackStarted) return;
+        heroPlaybackStarted = true;
+        heroVideo.muted = true;
+        const p = heroVideo.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            // Browser blocked autoplay — reveal UI cleanly so guest is never stuck
+            revealHero(false);
+          });
         }
       }
 
@@ -1505,6 +1583,29 @@
         setTimeout(() => {
           heroSection.classList.remove('hero-resetting');
         }, 460);
+      }
+
+      if (heroVideo) {
+        // Assign optimal viewport bitrate master (3.1 MB mobile / 6.6 MB desktop) so startup never stalls!
+        heroVideo.src = adaptiveHeroSrc;
+        heroVideo.addEventListener('error', () => {
+          if (!heroVideo.dataset.fallbackUsed) {
+            heroVideo.dataset.fallbackUsed = '1';
+            heroVideo.src = './Saffron_rice_and_spices_cascading_ef88565e.mp4';
+            heroVideo.load();
+          } else {
+            revealHero(false);
+          }
+        });
+
+        // Buffer cleanly before playback begins so the video glides smoothly with zero 2-3x stutter
+        heroVideo.addEventListener('canplaythrough', startHeroSmoothly, { once: true });
+        heroVideo.addEventListener('canplay', () => {
+          setTimeout(startHeroSmoothly, 220);
+        }, { once: true });
+        heroVideo.load();
+        // Safety trigger if browser delays canplay events
+        setTimeout(startHeroSmoothly, 950);
       }
 
       if (prefersReducedMotion) {
@@ -1533,12 +1634,43 @@
           }
         }, { passive: true });
 
-        // Safe fallback if browser blocks autoplay or video fails to start
+        // Last-resort fallback only if video completely fails to advance after 7s
         setTimeout(() => {
-          if (!heroRevealed && (heroVideo.paused || heroVideo.readyState < 2)) {
+          if (!heroRevealed && heroVideo.currentTime < 0.25) {
             revealHero(false);
           }
-        }, 2200);
+        }, 7000);
+      }
+
+      // Lazy-load secondary Sensory Craft videos ONLY when scrolled near #craft
+      // so 100% of initial network bandwidth is reserved for the Hero film!
+      const lazyCraftVideos = Array.from(document.querySelectorAll('.lazy-craft-video'));
+      if (lazyCraftVideos.length && 'IntersectionObserver' in window) {
+        const craftVideoObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const vid = entry.target;
+              if (entry.isIntersecting) {
+                if (!vid.src && vid.dataset.src) {
+                  vid.src = vid.dataset.src;
+                  vid.load();
+                }
+                vid.play().catch(() => {});
+              } else if (!vid.paused) {
+                vid.pause();
+              }
+            });
+          },
+          { rootMargin: '220px 0px', threshold: 0.05 }
+        );
+        lazyCraftVideos.forEach((v) => craftVideoObserver.observe(v));
+      } else {
+        lazyCraftVideos.forEach((v) => {
+          if (v.dataset.src) {
+            v.src = v.dataset.src;
+            v.play().catch(() => {});
+          }
+        });
       }
 
       if (heroSkipBtn) {
@@ -2149,6 +2281,10 @@
 
         if (mode === 'film') {
           platingOverlay.classList.remove('is-hidden');
+          if (!stagePlatingVideo.src) {
+            stagePlatingVideo.src = adaptiveHeroSrc;
+            stagePlatingVideo.load();
+          }
           stagePlatingVideo.currentTime = 0;
           stagePlatingVideo.play().catch(() => {});
         } else {
@@ -2290,8 +2426,10 @@
         const rotY = currentOrbitY + idleY;
         const rotZ = BASE_ROT_Z + rotY * 0.25;
 
+        const zScale = window.innerWidth < 640 ? 0.72 : 1;
+
         // Vertical framing shift so the exploded stack stays dead-center visually
-        const verticalCenterShift = -16 * currentSep;
+        const verticalCenterShift = -16 * currentSep * zScale;
         stageRig.style.transform = `translate3d(0, ${verticalCenterShift.toFixed(2)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${(rotY * 0.42).toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
 
         if (stageAngleReadout) {
@@ -2299,7 +2437,7 @@
         }
 
         // Dynamic table compass & floor shadow below bottom tabasi
-        const baseBottomZ = assembledZ[3] + (explodedZ[3] - assembledZ[3]) * currentSep;
+        const baseBottomZ = (assembledZ[3] + (explodedZ[3] - assembledZ[3]) * currentSep) * zScale;
         if (compassRing) {
           compassRing.style.transform = `translate3d(0, 0, ${(baseBottomZ - 14).toFixed(1)}px) scale(${(1.06 + currentSep * 0.08).toFixed(3)})`;
           compassRing.style.opacity = String((0.35 + currentSep * 0.55).toFixed(2));
@@ -2323,8 +2461,8 @@
           const idx = Number(btn.dataset.layerIndex);
           const isSelected = idx === activeLayer;
 
-          // Smoothly interpolate Z elevation
-          let z = assembledZ[idx] + (explodedZ[idx] - assembledZ[idx]) * currentSep;
+          // Smoothly interpolate Z elevation (scaled proportionally on narrow phone viewports)
+          let z = (assembledZ[idx] + (explodedZ[idx] - assembledZ[idx]) * currentSep) * zScale;
 
           // Gentle organic levitation bobbing ONLY when exploded (dampens smoothly to 0 when assembled!)
           const bob = prefersReducedMotion ? 0 : Math.sin(t * 1.65 + idx * 1.15) * 4.5 * currentSep;
