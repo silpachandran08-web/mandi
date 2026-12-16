@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saha | صحة — The Architecture of Lamb Mandi · Riyadh</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#070504',
+              900: '#0D0907',
+              850: '#130E0B',
+              800: '#1A130F',
+              700: '#251C16',
+              600: '#33271F',
+            },
+            saffron: {
+              300: '#F2DDA8',
+              400: '#E3BE73',
+              500: '#C99746',
+              600: '#A6752A',
+              700: '#7A531A',
+            },
+            ember: {
+              400: '#DC6B42',
+              500: '#B84A27',
+              600: '#8F3318',
+            },
+            parchment: {
+              100: '#F6F0E6',
+              200: '#E5DAC8',
+              300: '#C4B5A0',
+              400: '#9A8A76',
+              500: '#6E6050',
+            },
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            arabicDisplay: ['"Amiri"', 'serif'],
+            arabicBody: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..600,0..1&display=block" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-void: #070504;
+      --bg-surface: #0D0907;
+      --bg-card: #15100D;
+      --gold: #C99746;
+      --gold-bright: #E3BE73;
+      --ember: #B84A27;
+      --hairline: rgba(201, 151, 70, 0.16);
+      --hairline-strong: rgba(227, 190, 115, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #F6F0E6;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    html[dir="rtl"] .font-display {
+      font-family: 'Amiri', 'Cormorant Garamond', serif;
+      letter-spacing: 0 !important;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      vertical-align: middle;
+      direction: ltr;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Subtle Editorial Film Grain */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Hairline Luxury Borders & Glows */
+    .brass-border {
+      border: 1px solid var(--hairline);
+    }
+    .brass-border-hover {
+      border: 1px solid var(--hairline);
+      transition: border-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brass-border-hover:hover {
+      border-color: var(--hairline-strong);
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85), 0 0 32px -12px rgba(201, 151, 70, 0.22);
+    }
+
+    .glass-obsidian {
+      background: linear-gradient(180deg, rgba(24, 18, 14, 0.82) 0%, rgba(13, 9, 7, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* Gold Shimmer Hairline */
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(201, 151, 70, 0.45) 50%, transparent 100%);
+    }
+
+    /* =====================================================================
+       TRUE 3D ISOMETRIC EXPLODED PLATTER STAGE
+       ===================================================================== */
+    .stage-3d-viewport {
+      perspective: 1500px;
+      perspective-origin: 50% 47%;
+      background:
+        radial-gradient(ellipse 68% 54% at 50% 56%, rgba(201, 151, 70, 0.14) 0%, rgba(184, 74, 39, 0.05) 38%, rgba(7, 5, 4, 0.95) 78%),
+        #090705;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .stage-3d-rig {
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: relative;
+      width: 340px;
+      height: 340px;
+    }
+
+    @media (min-width: 640px) {
+      .stage-3d-rig {
+        width: 410px;
+        height: 410px;
+      }
+    }
+
+    .layer-3d-object {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      will-change: transform, opacity, filter;
+      outline: none;
+    }
+
+    .layer-3d-object:focus-visible .layer-focus-ring {
+      opacity: 1;
+    }
+
+    .layer-3d-object img {
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      will-change: transform, filter;
+    }
+
+    /* Projected realistic table floor shadow beneath the tabasi */
+    .platter-floor-shadow {
+      position: absolute;
+      inset: 14%;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.55) 48%, transparent 74%);
+      pointer-events: none;
+      will-change: transform, opacity, filter;
+    }
+
+    /* Soft warm ember halo that highlights active layer */
+    .layer-aura {
+      position: absolute;
+      inset: 12%;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(227, 190, 115, 0.28) 0%, rgba(184, 74, 39, 0.1) 46%, transparent 72%);
+      opacity: 0;
+      transition: opacity 420ms ease;
+      pointer-events: none;
+    }
+    .layer-3d-object.is-active .layer-aura {
+      opacity: 1;
+    }
+
+    /* Delicate architectural compass rings on the basalt table */
+    .table-compass-ring {
+      position: absolute;
+      inset: 2%;
+      border-radius: 9999px;
+      border: 1px dashed rgba(201, 151, 70, 0.18);
+      pointer-events: none;
+    }
+    .table-compass-ring::after {
+      content: '';
+      position: absolute;
+      inset: -18px;
+      border-radius: 9999px;
+      border: 1px solid rgba(201, 151, 70, 0.08);
+    }
+
+    /* Rising Organic Steam Wisps */
+    @keyframes steamRise {
+      0% {
+        transform: translate3d(0, 22px, 0) scale(0.82) rotate(-4deg);
+        opacity: 0;
+      }
+      22% {
+        opacity: 0.34;
+      }
+      72% {
+        opacity: 0.16;
+      }
+      100% {
+        transform: translate3d(14px, -110px, 0) scale(1.45) rotate(8deg);
+        opacity: 0;
+      }
+    }
+
+    .steam-plume {
+      position: absolute;
+      width: 110px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 60%, rgba(246, 236, 218, 0.24) 0%, rgba(227, 190, 115, 0.08) 45%, transparent 72%);
+      filter: blur(22px);
+      pointer-events: none;
+      animation: steamRise 6.2s ease-in-out infinite;
+    }
+    .steam-plume:nth-child(2) {
+      width: 140px;
+      height: 170px;
+      animation-delay: -2.1s;
+      animation-duration: 7.4s;
+      margin-left: -28px;
+    }
+    .steam-plume:nth-child(3) {
+      width: 96px;
+      height: 130px;
+      animation-delay: -4.2s;
+      animation-duration: 5.8s;
+      margin-left: 34px;
+    }
+
+    /* Architectural Callout Pins (2D HUD synced to 3D projected elevation) */
+    .callout-pin {
+      position: absolute;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 6px 10px;
+      border-radius: 9999px;
+      background: rgba(13, 9, 7, 0.78);
+      border: 1px solid rgba(201, 151, 70, 0.22);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: border-color 240ms ease, background-color 240ms ease, box-shadow 240ms ease;
+      will-change: transform, opacity;
+      z-index: 30;
+    }
+    html[dir="rtl"] .callout-pin {
+      right: auto;
+      left: 16px;
+      flex-direction: row-reverse;
+    }
+    .callout-pin::before {
+      content: '';
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 151, 70, 0.45));
+      pointer-events: none;
+    }
+    html[dir="rtl"] .callout-pin::before {
+      right: auto;
+      left: 100%;
+      background: linear-gradient(270deg, transparent, rgba(201, 151, 70, 0.45));
+    }
+    .callout-pin.is-active {
+      border-color: rgba(227, 190, 115, 0.78);
+      background: rgba(28, 20, 14, 0.94);
+      box-shadow: 0 0 24px -6px rgba(227, 190, 115, 0.45);
+    }
+    .callout-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #9A8A76;
+      transition: background-color 240ms ease, transform 240ms ease;
+    }
+    .callout-pin.is-active .callout-dot {
+      background: #E3BE73;
+      transform: scale(1.3);
+      box-shadow: 0 0 10px #E3BE73;
+    }
+
+    /* Live Plating Film Stage Overlay */
+    #plating-film-overlay {
+      transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #plating-film-overlay.is-hidden {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    /* Custom Burnished-Gold Scrubber */
+    input[type="range"].explode-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+      height: 28px;
+    }
+    input[type="range"].explode-slider::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(
+        90deg,
+        #C99746 0%,
+        #E3BE73 var(--range-progress, 85%),
+        rgba(201, 151, 70, 0.18) var(--range-progress, 85%),
+        rgba(201, 151, 70, 0.18) 100%
+      );
+    }
+    input[type="range"].explode-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #F6E6BC 0%, #C99746 70%, #8A5F1D 100%);
+      border: 2px solid #0D0907;
+      box-shadow: 0 0 0 1px rgba(227, 190, 115, 0.6), 0 4px 14px rgba(0, 0, 0, 0.7);
+      margin-top: -7px;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+    }
+    input[type="range"].explode-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 3px rgba(227, 190, 115, 0.28), 0 6px 18px rgba(0, 0, 0, 0.8);
+    }
+    input[type="range"].explode-slider::-moz-range-track {
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(201, 151, 70, 0.2);
+    }
+    input[type="range"].explode-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #E3BE73;
+      border: 2px solid #0D0907;
+    }
+
+    /* =====================================================================
+       3D MENU SHOWCASE CARD WITH DYNAMIC SPECULAR LIGHT SHEEN
+       ===================================================================== */
+    .menu-3d-stage {
+      perspective: 1300px;
+    }
+    .menu-3d-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      position: relative;
+    }
+    .menu-3d-float-img {
+      transform: translateZ(28px);
+      transform-style: preserve-3d;
+    }
+    .menu-3d-float-badge {
+      transform: translateZ(56px);
+    }
+    .menu-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 320ms ease;
+      background: radial-gradient(
+        circle 260px at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(242, 221, 168, 0.22) 0%,
+        rgba(201, 151, 70, 0.06) 42%,
+        transparent 75%
+      );
+      mix-blend-mode: screen;
+    }
+    .menu-3d-card.is-tilting .menu-glare {
+      opacity: 1;
+    }
+
+    .showcase-fade {
+      transition: opacity 260ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .showcase-fade.is-swapping {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Scroll Reveal Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 820ms cubic-bezier(0.22, 1, 0.36, 1), transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Hero Scroll Cue */
+    @keyframes scrollCue {
+      0%, 100% { transform: translateY(0); opacity: 0.45; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+    .animate-scroll-cue {
+      animation: scrollCue 2.4s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       HERO CINEMATIC IMPACT REVEAL (PURE VIDEO -> DUAL-SIDE ENTRANCE AT 5.45s)
+       ===================================================================== */
+    #hero-video {
+      transition: transform 1600ms cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform: scale(1.0);
+      filter: brightness(0.98) contrast(1.04);
+      backface-visibility: hidden;
+    }
+    #hero.hero-revealed #hero-video {
+      transform: scale(1.0);
+      filter: brightness(0.78) contrast(1.05);
+    }
+
+    #hero-scrim-sides {
+      opacity: 0;
+      transition: opacity 1250ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #hero.hero-revealed #hero-scrim-sides {
+      opacity: 1;
+    }
+
+    /* Golden impact shockwave pulse when lamb lands on the Mandi */
+    @keyframes impactBloom {
+      0% {
+        opacity: 0;
+        transform: scale(0.72);
+      }
+      28% {
+        opacity: 0.85;
+        transform: scale(1.04);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.38);
+      }
+    }
+    #hero-impact-glow {
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(227, 190, 115, 0.34) 0%, rgba(184, 74, 39, 0.16) 36%, transparent 70%);
+    }
+    #hero.hero-impact-pulse #hero-impact-glow {
+      animation: impactBloom 1500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Dual-side staggered choreography */
+    .hero-from-left,
+    .hero-from-right,
+    .hero-from-bottom {
+      opacity: 0;
+      filter: blur(8px);
+      pointer-events: none;
+      will-change: transform, opacity, filter;
+      transition:
+        transform 1150ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms),
+        opacity 920ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms),
+        filter 1050ms cubic-bezier(0.16, 1, 0.3, 1) var(--hero-delay, 0ms);
+    }
+    .hero-from-left {
+      transform: translate3d(-110px, 0, 0);
+    }
+    .hero-from-right {
+      transform: translate3d(110px, 0, 0);
+    }
+    .hero-from-bottom {
+      transform: translate3d(0, 28px, 0);
+      filter: blur(4px);
+    }
+
+    /* Reset transitions faster when user clicks Replay Entrance */
+    #hero.hero-resetting .hero-from-left,
+    #hero.hero-resetting .hero-from-right,
+    #hero.hero-resetting .hero-from-bottom {
+      transition-duration: 420ms;
+      transition-delay: 0ms !important;
+    }
+
+    #hero.hero-revealed .hero-from-left,
+    #hero.hero-revealed .hero-from-right,
+    #hero.hero-revealed .hero-from-bottom {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      filter: blur(0px);
+      pointer-events: auto;
+    }
+
+    /* Header subtly veiled during opening pure-video act */
+    #site-header.header-intro-veiled {
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+    }
+    #site-header.header-intro-veiled:hover {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Bottom intro timeline bar & skip button */
+    #hero-intro-hud {
+      transition: opacity 550ms ease, transform 550ms ease;
+    }
+    #hero.hero-revealed #hero-intro-hud {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+
+    /* Reduced Motion Safety */
+    @media (prefers-reduced-motion: reduce) {
+      .steam-plume,
+      .animate-scroll-cue {
+        animation: none !important;
+      }
+      .reveal,
+      .hero-from-left,
+      .hero-from-right,
+      .hero-from-bottom {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        pointer-events: auto !important;
+        transition: none !important;
+      }
+      #hero-scrim-sides {
+        opacity: 1 !important;
+      }
+      #site-header.header-intro-veiled {
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-obsidian-950 text-parchment-100 antialiased selection:bg-saffron-500/30 selection:text-saffron-300">
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       TOP NAVIGATION BAR
+       ======================================================================= -->
+  <header id="site-header" class="header-intro-veiled fixed top-0 inset-x-0 z-50 transition-all duration-700 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3.5 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-saffron-400 rounded-sm">
+        <span class="w-10 h-10 rounded-full border border-saffron-500/50 bg-obsidian-900/80 text-saffron-300 flex items-center justify-center font-arabicDisplay text-xl shadow-[0_0_24px_-6px_rgba(201,151,70,0.5)] group-hover:border-saffron-300 transition-colors" aria-hidden="true">ص</span>
+        <div class="flex flex-col">
+          <span class="font-display text-2xl tracking-[0.14em] text-parchment-100 leading-none" data-i18n="brandName">SAHA · صحة</span>
+          <span class="font-mono text-[10px] tracking-[0.26em] text-saffron-400/90 uppercase mt-1" data-i18n="brandSub">RIYADH TANNOUR HOUSE</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-9">
+        <a href="#exploded-stage" class="text-xs uppercase tracking-[0.2em] text-parchment-200 hover:text-saffron-300 transition-colors" data-i18n="navExploded">3D Anatomy</a>
+        <a href="#craft" class="text-xs uppercase tracking-[0.2em] text-parchment-300 hover:text-saffron-300 transition-colors" data-i18n="navCraft">Tannour Craft</a>
+        <a href="#menu" class="text-xs uppercase tracking-[0.2em] text-parchment-300 hover:text-saffron-300 transition-colors" data-i18n="navMenu">The Menu</a>
+        <a href="#locations" class="text-xs uppercase tracking-[0.2em] text-parchment-300 hover:text-saffron-300 transition-colors" data-i18n="navLocations">Sanctuaries</a>
+        <a href="#feedback" class="text-xs uppercase tracking-[0.2em] text-parchment-300 hover:text-saffron-300 transition-colors" data-i18n="navFeedback">Guest Voices</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="lang-toggle" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-saffron-500/35 bg-obsidian-900/75 backdrop-blur-md text-parchment-100 text-xs tracking-[0.14em] uppercase hover:border-saffron-400 hover:text-saffron-300 transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-saffron-400">
+          <span class="material-symbols-outlined text-[16px] text-saffron-400" aria-hidden="true">translate</span>
+          <span id="lang-label">العربية</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =======================================================================
+         HERO: PURE CINEMA OPENING -> DUAL-SIDE ENTRANCE WHEN LAMB LANDS (5.45s)
+         ======================================================================= -->
+    <section id="hero" class="relative min-h-[94vh] lg:min-h-screen flex items-end pb-14 pt-32 overflow-hidden bg-obsidian-950">
+      <!-- Real Local HD Plating & Saffron Cascade Film -->
+      <div class="absolute inset-0">
+        <video id="hero-video" autoplay loop muted playsinline preload="auto" poster="./assets/dish-royal-lamb-mandi.jpg" class="w-full h-full object-cover object-center">
+          <source src="./assets/video-4k/Saffron_rice_and_spices_cascading_ef88565e_4k.mp4" type="video/mp4" />
+          <source src="./Saffron_rice_and_spices_cascading_ef88565e.mp4" type="video/mp4" />
+        </video>
+
+        <!-- Whisper-soft edge frame visible during pure video opening -->
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-transparent to-obsidian-950/35 pointer-events-none"></div>
+
+        <!-- Symmetrical Dual-Side Reading Vignette (fades in ONLY after lamb lands so center platter stays radiant!) -->
+        <div id="hero-scrim-sides" class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(7,5,4,0.88) 0%, rgba(7,5,4,0.42) 28%, rgba(7,5,4,0.06) 50%, rgba(7,5,4,0.42) 72%, rgba(7,5,4,0.86) 100%), linear-gradient(180deg, rgba(7,5,4,0.58) 0%, transparent 26%, transparent 66%, rgba(7,5,4,0.95) 100%);"></div>
+
+        <!-- Golden Impact Shockwave Glow (fires on exact lamb touchdown) -->
+        <div id="hero-impact-glow" class="absolute inset-0"></div>
+
+        <!-- Rising Samar Wood Embers Canvas -->
+        <canvas id="ember-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-90" aria-hidden="true"></canvas>
+      </div>
+
+      <!-- Opening Act Pure-Cinema HUD (Progress Hairline + Discreet Skip Pill) -->
+      <div id="hero-intro-hud" class="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-8 pb-6 flex flex-col gap-3">
+        <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-4">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-obsidian-950/55 backdrop-blur-md border border-saffron-500/25">
+            <span class="w-1.5 h-1.5 rounded-full bg-saffron-400 animate-pulse"></span>
+            <span class="font-mono text-[10px] tracking-[0.22em] uppercase text-parchment-200" data-i18n="introPlating">PLATING IN PROGRESS · RIYADH</span>
+          </div>
+          <button id="hero-skip-intro" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-obsidian-950/60 backdrop-blur-md border border-saffron-500/30 font-mono text-[10px] tracking-[0.2em] uppercase text-saffron-300 hover:border-saffron-300 hover:bg-obsidian-900/80 transition-colors">
+            <span data-i18n="skipIntro">Skip Intro</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">fast_forward</span>
+          </button>
+        </div>
+        <div class="w-full h-[2px] bg-saffron-500/15 overflow-hidden">
+          <div id="hero-intro-progress" class="h-full bg-gradient-to-r from-saffron-600 via-saffron-300 to-saffron-600 origin-center transition-transform duration-100" style="transform: scaleX(0);"></div>
+        </div>
+      </div>
+
+      <!-- Dual-Side Split Choreography Content (Center Platter Kept Visually Open!) -->
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
+          <!-- LEFT WING: Glides in from the Left -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="hero-from-left inline-flex items-center gap-3 w-fit" style="--hero-delay: 0ms;">
+              <span class="w-8 h-[1px] bg-saffron-400/85"></span>
+              <span class="font-mono text-[11px] tracking-[0.24em] text-saffron-300 uppercase" data-i18n="heroEyebrow">24.7136° N · RIYADH · 4-HOUR SAMAR TANNOUR</span>
+            </div>
+
+            <h1 class="hero-from-left font-display font-light text-5xl sm:text-6xl lg:text-[72px] leading-[0.98] tracking-[-0.01em] text-parchment-100 text-balance drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]" style="--hero-delay: 140ms;" data-i18n="heroTitle">
+              The Architecture of Lamb Mandi
+            </h1>
+
+            <div class="hero-from-left flex flex-wrap items-center gap-3.5 pt-2" style="--hero-delay: 300ms;">
+              <a href="#exploded-stage" class="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-saffron-500 to-saffron-400 text-obsidian-950 font-medium text-xs uppercase tracking-[0.17em] shadow-[0_12px_36px_-10px_rgba(201,151,70,0.7)] hover:brightness-110 transition-all">
+                <span data-i18n="heroCtaPrimary">Explore 3D Anatomy</span>
+                <span class="material-symbols-outlined text-[18px] transition-transform group-hover:translate-y-0.5" aria-hidden="true">layers</span>
+              </a>
+
+              <a href="#craft" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-saffron-400/45 bg-obsidian-950/60 backdrop-blur-md text-parchment-100 text-xs uppercase tracking-[0.17em] hover:border-saffron-300 hover:bg-obsidian-900/85 transition-all">
+                <span class="material-symbols-outlined text-[18px] text-saffron-400" aria-hidden="true">play_circle</span>
+                <span data-i18n="heroCtaSecondary">Watch Tannour Craft</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- OPEN CENTER STAGE SPACER (Frames the steaming Lamb Mandi platter cleanly between both wings!) -->
+          <div class="hidden lg:block lg:col-span-3" aria-hidden="true"></div>
+
+          <!-- RIGHT WING: Glides in Symmetrically from the Right -->
+          <div class="lg:col-span-4 flex flex-col lg:items-end gap-5">
+            <p class="hero-from-right text-sm sm:text-base text-parchment-200/95 lg:text-right rtl:lg:text-left leading-relaxed font-light drop-shadow-[0_4px_20px_rgba(0,0,0,0.7)]" style="--hero-delay: 90ms;" data-i18n="heroSubtitle">
+              Four slow-smoked hours beneath Riyadh desert Samar embers. Dissect every aromatic stratum of Saha’s signature platter in interactive 3D—from crimson Qassim saffron threads to hand-carved volcanic basalt.
+            </p>
+
+            <div class="hero-from-right glass-obsidian brass-border rounded-2xl p-5 w-full max-w-xs hidden sm:flex flex-col gap-3" style="--hero-delay: 230ms;">
+              <div class="flex items-center justify-between text-[11px] font-mono tracking-[0.18em] text-saffron-400">
+                <span data-i18n="heroTelemetryLabel">LIVE HEARTH TELEMETRY</span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-ember-400 animate-pulse"></span>
+                  <span>185°C</span>
+                </span>
+              </div>
+              <div class="gold-rule"></div>
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <span class="block font-mono text-[10px] tracking-[0.16em] text-parchment-400 uppercase" data-i18n="heroWoodLabel">EMBER WOOD</span>
+                  <span class="font-display text-xl text-parchment-100" data-i18n="heroWoodVal">Desert Samar</span>
+                </div>
+                <div>
+                  <span class="block font-mono text-[10px] tracking-[0.16em] text-parchment-400 uppercase" data-i18n="heroTimeLabel">PIT SEAL</span>
+                  <span class="font-display text-xl text-parchment-100" data-i18n="heroTimeVal">240 Minutes</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-from-right flex flex-wrap items-center gap-2.5" style="--hero-delay: 360ms;">
+              <button id="hero-replay-intro" type="button" aria-label="Replay lamb landing entrance" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-saffron-500/35 bg-obsidian-950/75 backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.15em] text-saffron-300 hover:border-saffron-300 hover:bg-obsidian-900 transition-colors">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">replay</span>
+                <span data-i18n="replayIntro">Replay Intro</span>
+              </button>
+
+              <button id="hero-video-toggle" type="button" aria-label="Pause or play background film" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-saffron-500/30 bg-obsidian-950/75 backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.15em] text-parchment-200 hover:border-saffron-400 hover:text-saffron-300 transition-colors">
+                <span id="hero-video-icon" class="material-symbols-outlined text-[15px] text-saffron-400" aria-hidden="true">pause</span>
+                <span id="hero-video-label" data-i18n="pauseFilm">Pause Film</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Scroll Cue (Glides gently up after both side wings settle) -->
+        <div class="hero-from-bottom mt-10 flex justify-center" style="--hero-delay: 540ms;">
+          <a href="#exploded-stage" aria-label="Scroll to 3D Exploded View" class="flex flex-col items-center gap-2 text-parchment-300 hover:text-saffron-300 transition-colors">
+            <span class="font-mono text-[10px] tracking-[0.28em] uppercase" data-i18n="scrollCue">DESCEND INTO THE PLATTER</span>
+            <span class="material-symbols-outlined text-lg animate-scroll-cue text-saffron-400" aria-hidden="true">keyboard_double_arrow_down</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- =======================================================================
+         SECTION 2: TRUE 3D ISOMETRIC EXPLODED PLATTER STAGE
+         ======================================================================= -->
+    <section id="exploded-stage" class="relative py-20 lg:py-28 bg-obsidian-900 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Heading + Unified Mode & Separation Controls -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 reveal">
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <span class="font-mono text-[11px] tracking-[0.26em] text-saffron-400 uppercase" data-i18n="anatomyEyebrow">INTERACTIVE 3D CULINARY STRATA</span>
+            <h2 class="font-display font-light text-4xl sm:text-5xl lg:text-6xl text-parchment-100 leading-[1.04]" data-i18n="anatomyTitle">
+              Four Layers of Fire &amp; Fragrance
+            </h2>
+            <p class="text-sm sm:text-base text-parchment-300 max-w-lg font-light" data-i18n="anatomySub">
+              Drag or hover across the obsidian stage to orbit the platter in 3D, scrub the brass slider to assemble every grain into the basalt tabasi, or click any floating stratum to inspect its craft.
+            </p>
+          </div>
+
+          <!-- Precision 3D Controls Console -->
+          <div class="lg:col-span-6 glass-obsidian brass-border rounded-2xl p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-obsidian-950/90 border border-saffron-500/20">
+                <button id="btn-mode-exploded" type="button" class="mode-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-saffron-500 to-saffron-400 text-obsidian-950 font-medium text-xs uppercase tracking-[0.12em] transition-all">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">layers</span>
+                  <span data-i18n="btnExploded">Exploded 3D</span>
+                </button>
+                <button id="btn-mode-assembled" type="button" class="mode-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-xs uppercase tracking-[0.12em] transition-all">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restaurant</span>
+                  <span data-i18n="btnAssembled">Assembled</span>
+                </button>
+                <button id="btn-mode-film" type="button" class="mode-btn inline-flex items-center gap-2 px-4 py-2 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-xs uppercase tracking-[0.12em] transition-all">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">movie</span>
+                  <span data-i18n="btnFilm">Plating Film</span>
+                </button>
+              </div>
+
+              <button id="btn-reset-3d" type="button" aria-label="Reset 3D view" title="Reset 3D angle & separation" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-saffron-500/30 bg-obsidian-800 text-saffron-300 hover:border-saffron-300 hover:bg-obsidian-700 transition-all focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-saffron-400">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">3d_rotation</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <label for="explode-range" class="font-mono text-[11px] uppercase tracking-[0.16em] text-parchment-300 shrink-0" data-i18n="depthLabel">3D Separation</label>
+              <input id="explode-range" type="range" min="0" max="100" value="85" style="--range-progress: 85%;" class="explode-slider w-full" aria-label="3D layer separation percentage" />
+              <span id="explode-pct" class="font-mono text-xs text-saffron-300 tabular-nums w-11 text-right">85%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main 3D Platter Stage + Architectural Inspector -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- LEFT: Interactive 3D Isometric Stage -->
+          <div id="stage-viewport" class="lg:col-span-7 stage-3d-viewport brass-border rounded-3xl relative min-h-[540px] sm:min-h-[620px] flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing">
+            <!-- Architectural Corner Hairlines -->
+            <div class="absolute top-4 left-4 w-5 h-5 border-t border-l border-saffron-500/40 pointer-events-none"></div>
+            <div class="absolute top-4 right-4 w-5 h-5 border-t border-r border-saffron-500/40 pointer-events-none"></div>
+            <div class="absolute bottom-4 left-4 w-5 h-5 border-b border-l border-saffron-500/40 pointer-events-none"></div>
+            <div class="absolute bottom-4 right-4 w-5 h-5 border-b border-r border-saffron-500/40 pointer-events-none"></div>
+
+            <!-- Interactive Hint Bar -->
+            <div class="absolute top-5 left-6 flex items-center gap-2 z-30 pointer-events-none">
+              <span class="material-symbols-outlined text-[16px] text-saffron-400" aria-hidden="true">open_with</span>
+              <span class="font-mono text-[11px] tracking-[0.14em] uppercase text-parchment-300/85" data-i18n="stageHint">Drag or hover to orbit · Click any layer</span>
+            </div>
+
+            <!-- Live Elevation Telemetry Badge -->
+            <div class="absolute bottom-5 left-6 flex items-center gap-3 z-30 pointer-events-none">
+              <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-parchment-400" data-i18n="elevationAxis">AXIS Z</span>
+              <span id="stage-angle-readout" class="font-mono text-[11px] text-saffron-300/90 tabular-nums">52° · -8°</span>
+            </div>
+
+            <!-- Subtle Organic Steam Plumes Rising Above the Roast -->
+            <div id="stage-steam" class="absolute inset-0 flex items-center justify-center pointer-events-none z-20 transition-opacity duration-500" aria-hidden="true">
+              <div class="relative -mt-20">
+                <div class="steam-plume"></div>
+                <div class="steam-plume"></div>
+                <div class="steam-plume"></div>
+              </div>
+            </div>
+
+            <!-- TRUE 3D ISOMETRIC RIG WITH 4 TRANSPARENT CULINARY OBJECTS -->
+            <div id="stage-rig" class="stage-3d-rig">
+              <!-- Architectural brass compass ring on the table surface -->
+              <div id="compass-ring" class="table-compass-ring"></div>
+
+              <!-- Dynamic projected floor shadow -->
+              <div id="floor-shadow" class="platter-floor-shadow"></div>
+
+              <!-- LAYER 04 (Bottom): Carved Volcanic Basalt & Hammered Brass Tabasi -->
+              <button type="button" data-layer-index="3" class="layer-3d-object" aria-label="Inspect Layer 04: Basalt and Brass Tabasi">
+                <div class="layer-aura"></div>
+                <img src="./assets/layer-basalt-tabasi.png" alt="Handcrafted basalt and hammered brass Mandi tabasi platter" class="w-[96%] h-[96%]" />
+              </button>
+
+              <!-- LAYER 03: Aged Saffron Peshawari Basmati Mound -->
+              <button type="button" data-layer-index="2" class="layer-3d-object" aria-label="Inspect Layer 03: Aged Saffron Basmati Rice">
+                <div class="layer-aura"></div>
+                <img src="./assets/layer-saffron-rice.png" alt="Mound of aged saffron basmati Mandi rice with cardamom and cloves" class="w-[78%] h-[78%]" />
+              </button>
+
+              <!-- LAYER 02: Tannour-Smoked Najdi Lamb Shoulder (Volumetric counter-tilt!) -->
+              <button type="button" data-layer-index="1" class="layer-3d-object is-active" aria-label="Inspect Layer 02: Tannour-Smoked Lamb Shoulder">
+                <div class="layer-aura"></div>
+                <img id="lamb-layer-img" src="./assets/layer-tannour-lamb.png" alt="Slow-roasted tannour Lamb Mandi shoulder" class="w-[66%] h-[66%]" />
+              </button>
+
+              <!-- LAYER 01 (Top): Transparent Aromatic Spice & Shallot Crown Wreath -->
+              <button type="button" data-layer-index="0" class="layer-3d-object" aria-label="Inspect Layer 01: Saffron and Crispy Aromatics">
+                <div class="layer-aura"></div>
+                <img src="./assets/layer-spice-crown.png" alt="Crispy shallots, toasted pine nuts, saffron threads, and black lime crown" class="w-[78%] h-[78%]" />
+              </button>
+            </div>
+
+            <!-- 2D Projected Architectural Callout Pins (Desktop/Tablet) -->
+            <div id="callout-hud" class="hidden sm:block absolute inset-y-0 right-0 left-0 pointer-events-none z-30">
+              <button type="button" data-callout-idx="0" class="callout-pin pointer-events-auto" style="top: 50%;">
+                <span class="callout-dot"></span>
+                <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-parchment-200" data-i18n="layer1Short">01 · Spice Crown</span>
+              </button>
+              <button type="button" data-callout-idx="1" class="callout-pin is-active pointer-events-auto" style="top: 50%;">
+                <span class="callout-dot"></span>
+                <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-saffron-300" data-i18n="layer2Short">02 · Tannour Lamb</span>
+              </button>
+              <button type="button" data-callout-idx="2" class="callout-pin pointer-events-auto" style="top: 50%;">
+                <span class="callout-dot"></span>
+                <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-parchment-200" data-i18n="layer3Short">03 · Saffron Basmati</span>
+              </button>
+              <button type="button" data-callout-idx="3" class="callout-pin pointer-events-auto" style="top: 50%;">
+                <span class="callout-dot"></span>
+                <span class="font-mono text-[10px] tracking-[0.14em] uppercase text-parchment-200" data-i18n="layer4Short">04 · Basalt Tabasi</span>
+              </button>
+            </div>
+
+            <!-- LIVE PLATING FILM OVERLAY (Shown when "Plating Film" mode is active) -->
+            <div id="plating-film-overlay" class="is-hidden absolute inset-0 z-40 bg-obsidian-950/95 flex flex-col items-center justify-center p-6">
+              <div class="relative w-full max-w-xl aspect-video rounded-2xl overflow-hidden brass-border shadow-[0_30px_80px_-20px_rgba(0,0,0,0.95)]">
+                <video id="stage-plating-video" loop muted playsinline class="w-full h-full object-cover">
+                  <source src="./assets/video-4k/Saffron_rice_and_spices_cascading_ef88565e_4k.mp4" type="video/mp4" />
+                  <source src="./Saffron_rice_and_spices_cascading_ef88565e.mp4" type="video/mp4" />
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/75 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                  <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-saffron-300" data-i18n="livePlatingCaption">LIVE SERVICE · LAYER-BY-LAYER PLATING</span>
+                  <button id="btn-back-to-3d" type="button" class="px-3.5 py-1.5 rounded-full bg-obsidian-950/85 border border-saffron-400/40 text-[11px] font-mono uppercase tracking-[0.14em] text-parchment-100 hover:border-saffron-300 hover:text-saffron-300 transition-colors" data-i18n="return3d">
+                    Return to 3D
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Layer Anatomy Inspector -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <!-- Active Layer Editorial Dossier -->
+            <article id="inspector-card" class="glass-obsidian brass-border rounded-3xl p-7 flex flex-col gap-5 relative overflow-hidden">
+              <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-saffron-500/10 blur-3xl pointer-events-none"></div>
+
+              <div class="flex items-center justify-between gap-3">
+                <span id="inspector-badge" class="font-mono text-[11px] tracking-[0.22em] text-saffron-400 uppercase">LAYER 02 · CENTERPIECE</span>
+                <span id="inspector-temp" class="px-3 py-1 rounded-full border border-saffron-500/30 bg-obsidian-950/80 font-mono text-[11px] tracking-[0.14em] text-saffron-300 tabular-nums">185°C · 4 HRS</span>
+              </div>
+
+              <div class="showcase-fade flex flex-col gap-3" id="inspector-body">
+                <h3 id="inspector-title" class="font-display font-normal text-3xl sm:text-4xl text-parchment-100 leading-tight">
+                  Tannour-Smoked Lamb Shoulder
+                </h3>
+                <p id="inspector-desc" class="text-sm sm:text-[15px] text-parchment-300 leading-relaxed font-light">
+                  Suspended above glowing Samar wood coals inside our sealed clay pit. Brushed with Qassim saffron infusion, crushed black pepper, and green cardamom until the meat yields effortlessly from the bone.
+                </p>
+              </div>
+
+              <div class="gold-rule"></div>
+
+              <div class="grid grid-cols-2 gap-3.5">
+                <div class="rounded-xl bg-obsidian-950/75 border border-saffron-500/15 p-4">
+                  <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-parchment-400 block mb-1" data-i18n="originLabel">Origin</span>
+                  <span id="inspector-origin" class="font-display text-lg text-parchment-100">Al-Naimi Najdi Lamb</span>
+                </div>
+                <div class="rounded-xl bg-obsidian-950/75 border border-saffron-500/15 p-4">
+                  <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-parchment-400 block mb-1" data-i18n="noteLabel">Aroma Note</span>
+                  <span id="inspector-note" class="font-display text-lg text-parchment-100">Samar Smoke &amp; Saffron</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4 Interactive Layer Selection Cards -->
+            <div class="grid grid-cols-2 gap-3" id="layer-selector-grid">
+              <button type="button" data-select-layer="0" class="layer-pill text-left rtl:text-right rounded-2xl bg-obsidian-850/90 border border-saffron-500/15 p-4 flex flex-col gap-1.5 transition-all hover:border-saffron-400/45 hover:bg-obsidian-800">
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-parchment-400 layer-num">01</span>
+                  <span class="font-mono text-[10px] text-parchment-500">+160mm</span>
+                </div>
+                <span class="font-display text-xl text-parchment-100" data-i18n="layer1Title">Spice Crown</span>
+              </button>
+
+              <button type="button" data-select-layer="1" class="layer-pill text-left rtl:text-right rounded-2xl bg-obsidian-800 border border-saffron-400/75 shadow-[0_0_24px_-8px_rgba(201,151,70,0.45)] p-4 flex flex-col gap-1.5 transition-all hover:border-saffron-300">
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-saffron-300 layer-num">02</span>
+                  <span class="font-mono text-[10px] text-saffron-400/80">+70mm</span>
+                </div>
+                <span class="font-display text-xl text-parchment-100" data-i18n="layer2Title">Tannour Lamb</span>
+              </button>
+
+              <button type="button" data-select-layer="2" class="layer-pill text-left rtl:text-right rounded-2xl bg-obsidian-850/90 border border-saffron-500/15 p-4 flex flex-col gap-1.5 transition-all hover:border-saffron-400/45 hover:bg-obsidian-800">
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-parchment-400 layer-num">03</span>
+                  <span class="font-mono text-[10px] text-parchment-500">+20mm</span>
+                </div>
+                <span class="font-display text-xl text-parchment-100" data-i18n="layer3Title">Saffron Basmati</span>
+              </button>
+
+              <button type="button" data-select-layer="3" class="layer-pill text-left rtl:text-right rounded-2xl bg-obsidian-850/90 border border-saffron-500/15 p-4 flex flex-col gap-1.5 transition-all hover:border-saffron-400/45 hover:bg-obsidian-800">
+                <div class="flex items-center justify-between w-full">
+                  <span class="font-mono text-[11px] tracking-[0.18em] text-parchment-400 layer-num">04</span>
+                  <span class="font-mono text-[10px] text-parchment-500">0mm</span>
+                </div>
+                <span class="font-display text-xl text-parchment-100" data-i18n="layer4Title">Basalt Tabasi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- =======================================================================
+         SECTION 3: SENSORY TANNOUR CRAFT — REAL HD CULINARY FILM TRIPTYCH
+         ======================================================================= -->
+    <section id="craft" class="py-20 lg:py-28 bg-obsidian-950 relative">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-[11px] tracking-[0.26em] text-saffron-400 uppercase" data-i18n="craftEyebrow">SENSORY STUDIES · LIVE FROM THE HEARTH</span>
+            <h2 class="font-display font-light text-4xl sm:text-5xl lg:text-6xl text-parchment-100" data-i18n="craftTitle">
+              Ritual in Three Movements
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-parchment-300 max-w-md font-light" data-i18n="craftSub">
+            Every batch is unsealed from the sunken Riyadh clay pit only moments before service. Select any study to inspect in full cinema view.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Study 01 -->
+          <article data-cinema-video="./assets/video-4k/Saffron_rice_and_spices_cascading_b275b524_4k.mp4" data-cinema-title-en="Cascading Saffron &amp; Whole Spice" data-cinema-title-ar="انسياب أرز الزعفران والبهارات الكاملة" class="cinema-trigger group cursor-pointer rounded-2xl overflow-hidden bg-obsidian-900 brass-border-hover flex flex-col">
+            <div class="relative aspect-[16/11] overflow-hidden bg-obsidian-950">
+              <video autoplay loop muted playsinline class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <source src="./assets/video-4k/Saffron_rice_and_spices_cascading_b275b524_4k.mp4" type="video/mp4" />
+                <source src="./Saffron_rice_and_spices_cascading_b275b524.mp4" type="video/mp4" />
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-obsidian-950/20"></div>
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian-950/80 border border-saffron-500/30 font-mono text-[10px] tracking-[0.18em] text-saffron-300 uppercase">01 · GRAIN</div>
+              <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-obsidian-950/80 border border-saffron-400/40 flex items-center justify-center text-saffron-300 opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_full</span>
+              </div>
+            </div>
+            <div class="p-6 flex flex-col gap-2">
+              <h3 class="font-display text-2xl text-parchment-100" data-i18n="craft1Title">Cascading Saffron Basmati</h3>
+              <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="craft1Desc">
+                Long-aged Peshawari grains fall light and separate onto heated stone, perfumed with saffron stigma, cardamom, and charred chili.
+              </p>
+            </div>
+          </article>
+
+          <!-- Study 02 -->
+          <article data-cinema-video="./assets/video-4k/Fork_pressing_into_roasted_lamb_6810e614_4k.mp4" data-cinema-title-en="Four-Hour Fall-Off-The-Bone Yield" data-cinema-title-ar="طراوة اللحم بعد أربع ساعات في التنور" class="cinema-trigger group cursor-pointer rounded-2xl overflow-hidden bg-obsidian-900 brass-border-hover flex flex-col">
+            <div class="relative aspect-[16/11] overflow-hidden bg-obsidian-950">
+              <video autoplay loop muted playsinline class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <source src="./assets/video-4k/Fork_pressing_into_roasted_lamb_6810e614_4k.mp4" type="video/mp4" />
+                <source src="./Fork_pressing_into_roasted_lamb_6810e614.mp4" type="video/mp4" />
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-obsidian-950/20"></div>
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian-950/80 border border-saffron-500/30 font-mono text-[10px] tracking-[0.18em] text-saffron-300 uppercase">02 · YIELD</div>
+              <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-obsidian-950/80 border border-saffron-400/40 flex items-center justify-center text-saffron-300 opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_full</span>
+              </div>
+            </div>
+            <div class="p-6 flex flex-col gap-2">
+              <h3 class="font-display text-2xl text-parchment-100" data-i18n="craft2Title">Effortless Tannour Yield</h3>
+              <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="craft2Desc">
+                A gentle touch parts the caramelized crust to reveal succulent Najdi lamb shoulder steamed solely in its own spiced jus.
+              </p>
+            </div>
+          </article>
+
+          <!-- Study 03 -->
+          <article data-cinema-video="./assets/video-4k/Roasted_lamb_and_Mandi_rice_b27c8779_4k.mp4" data-cinema-title-en="Samar Ember Steam &amp; Table Finish" data-cinema-title-ar="بخار جمر السمر وتقديم المائدة" class="cinema-trigger group cursor-pointer rounded-2xl overflow-hidden bg-obsidian-900 brass-border-hover flex flex-col">
+            <div class="relative aspect-[16/11] overflow-hidden bg-obsidian-950">
+              <video autoplay loop muted playsinline class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <source src="./assets/video-4k/Roasted_lamb_and_Mandi_rice_b27c8779_4k.mp4" type="video/mp4" />
+                <source src="./Roasted_lamb_and_Mandi_rice_b27c8779.mp4" type="video/mp4" />
+              </video>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/85 via-transparent to-obsidian-950/20"></div>
+              <div class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-obsidian-950/80 border border-saffron-500/30 font-mono text-[10px] tracking-[0.18em] text-saffron-300 uppercase">03 · EMBER</div>
+              <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-obsidian-950/80 border border-saffron-400/40 flex items-center justify-center text-saffron-300 opacity-85 group-hover:opacity-100 group-hover:scale-110 transition-all">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_full</span>
+              </div>
+            </div>
+            <div class="p-6 flex flex-col gap-2">
+              <h3 class="font-display text-2xl text-parchment-100" data-i18n="craft3Title">Samar Smoke &amp; Steam</h3>
+              <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="craft3Desc">
+                Delivered piping hot in thermal basalt so the fragrance of roasted coriander, garlic, and desert wood lingers across the table.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- =======================================================================
+         SECTION 4: CURATED MENU SHOWCASE + 3D SPECULAR TILT STAGE
+         ======================================================================= -->
+    <section id="menu" class="py-20 lg:py-28 bg-obsidian-900">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-[11px] tracking-[0.26em] text-saffron-400 uppercase" data-i18n="menuEyebrow">DINE-IN CULINARY ARCHIVE</span>
+            <h2 class="font-display font-light text-4xl sm:text-5xl lg:text-6xl text-parchment-100" data-i18n="menuTitle">
+              Mandi &amp; Regional Signatures
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-parchment-300 max-w-md font-light" data-i18n="menuNote">
+            Prepared fresh in numbered small batches exclusively for dine-in hospitality across our three Riyadh kitchens.
+          </p>
+        </div>
+
+        <!-- Interactive 3D Specular Tilt Stage -->
+        <div class="glass-obsidian brass-border rounded-3xl p-6 sm:p-10 mb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+          <div class="lg:col-span-6 menu-3d-stage flex items-center justify-center py-2">
+            <div id="menu-3d-card" class="menu-3d-card w-full max-w-lg rounded-2xl bg-obsidian-950 border border-saffron-500/25 p-4 shadow-[0_32px_70px_-24px_rgba(0,0,0,0.95)]">
+              <div class="menu-3d-float-img relative rounded-xl overflow-hidden aspect-[4/3] bg-obsidian-900">
+                <img id="showcase-img" src="./assets/dish-royal-lamb-mandi.jpg" alt="Royal Lamb Shoulder Mandi" class="w-full h-full object-cover transition-opacity duration-300" />
+                <div class="menu-glare" aria-hidden="true"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/60 via-transparent to-transparent pointer-events-none"></div>
+                <div class="menu-3d-float-badge absolute top-3.5 left-3.5 px-3.5 py-1.5 rounded-full bg-obsidian-950/90 border border-saffron-400/40 backdrop-blur-md">
+                  <span id="showcase-tag" class="font-mono text-[10px] tracking-[0.2em] text-saffron-300 uppercase">SAMAR WOOD · 4 HRS</span>
+                </div>
+              </div>
+              <div class="pt-4 px-1 flex items-center justify-between gap-4">
+                <span id="showcase-index" class="font-mono text-xs tracking-[0.18em] text-saffron-400 tabular-nums">01 / 07</span>
+                <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-parchment-400" data-i18n="showcaseHint">Hover to tilt in 3D</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="flex items-center justify-between gap-4">
+              <span id="showcase-category" class="font-mono text-[11px] tracking-[0.24em] text-saffron-400 uppercase">SIGNATURE MANDI</span>
+              <div class="flex items-center gap-2.5">
+                <button id="showcase-prev" type="button" aria-label="Previous dish" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-saffron-500/30 bg-obsidian-950/80 text-parchment-100 hover:border-saffron-300 hover:text-saffron-300 transition-all">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                </button>
+                <button id="showcase-next" type="button" aria-label="Next dish" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-saffron-500/30 bg-obsidian-950/80 text-parchment-100 hover:border-saffron-300 hover:text-saffron-300 transition-all">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="showcase-copy" class="showcase-fade flex flex-col gap-3">
+              <h3 id="showcase-title" class="font-display font-normal text-4xl sm:text-5xl text-parchment-100 leading-tight">
+                Royal Lamb Shoulder Mandi
+              </h3>
+              <p id="showcase-desc" class="text-base text-parchment-300 leading-relaxed font-light">
+                Whole Al-Naimi Najdi lamb shoulder slow-smoked over desert Samar wood and served atop triple-steamed saffron basmati with charred sahawiq.
+              </p>
+            </div>
+
+            <div class="gold-rule"></div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="rounded-xl bg-obsidian-950/75 border border-saffron-500/15 p-4">
+                <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-parchment-400 block mb-1" data-i18n="methodLabel">Roast Method</span>
+                <span id="showcase-method" class="font-display text-xl text-parchment-100">Clay Tannour · 185°C</span>
+              </div>
+              <div class="rounded-xl bg-obsidian-950/75 border border-saffron-500/15 p-4">
+                <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-parchment-400 block mb-1" data-i18n="pairingLabel">Table Pairing</span>
+                <span id="showcase-pairing" class="font-display text-xl text-parchment-100">Charred Sahawiq &amp; Lime</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-col gap-8 reveal">
+          <div role="tablist" aria-label="Menu categories" class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-full bg-obsidian-950 border border-saffron-500/20 w-fit">
+            <button role="tab" id="tab-mandi" aria-selected="true" aria-controls="panel-mandi" tabindex="0" class="menu-tab px-5 py-2.5 rounded-full bg-gradient-to-r from-saffron-500 to-saffron-400 text-obsidian-950 font-medium text-xs uppercase tracking-[0.15em] transition-all">
+              <span data-i18n="tabMandi">Signature Mandi</span>
+            </button>
+            <button role="tab" id="tab-haneeth" aria-selected="false" aria-controls="panel-haneeth" tabindex="-1" class="menu-tab px-5 py-2.5 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-xs uppercase tracking-[0.15em] transition-all">
+              <span data-i18n="tabHaneeth">Haneeth &amp; Madhbi</span>
+            </button>
+            <button role="tab" id="tab-sides" aria-selected="false" aria-controls="panel-sides" tabindex="-1" class="menu-tab px-5 py-2.5 rounded-full text-parchment-300 hover:text-parchment-100 font-medium text-xs uppercase tracking-[0.15em] transition-all">
+              <span data-i18n="tabSides">Sides &amp; Sweets</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: Signature Mandi -->
+          <div role="tabpanel" id="panel-mandi" aria-labelledby="tab-mandi" tabindex="0">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+              <article data-showcase-idx="0" class="showcase-trigger group cursor-pointer h-full rounded-2xl bg-obsidian-850 brass-border-hover overflow-hidden flex flex-col">
+                <div class="overflow-hidden aspect-[16/10] bg-obsidian-950">
+                  <img src="./assets/dish-royal-lamb-mandi.jpg" alt="Royal Lamb Shoulder Mandi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div class="p-6 flex flex-col gap-2.5 flex-1">
+                  <span class="font-mono text-[10px] tracking-[0.2em] text-saffron-400 uppercase">SAMAR WOOD · 4 HRS</span>
+                  <h3 class="font-display text-2xl text-parchment-100" data-i18n="dish1Title">Royal Lamb Shoulder Mandi</h3>
+                  <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="dish1Desc">Whole Najdi lamb shoulder slow-smoked over desert wood and served atop saffron-infused basmati with charred sahawiq.</p>
+                </div>
+              </article>
+
+              <article data-showcase-idx="1" class="showcase-trigger group cursor-pointer h-full rounded-2xl bg-obsidian-850 brass-border-hover overflow-hidden flex flex-col">
+                <div class="overflow-hidden aspect-[16/10] bg-obsidian-950">
+                  <img src="./assets/dish-chicken-mandi.jpg" alt="Saffron Chicken Mandi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div class="p-6 flex flex-col gap-2.5 flex-1">
+                  <span class="font-mono text-[10px] tracking-[0.2em] text-saffron-400 uppercase">CARDAMOM &amp; LIME</span>
+                  <h3 class="font-display text-2xl text-parchment-100" data-i18n="dish2Title">Saffron Chicken Mandi</h3>
+                  <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="dish2Desc">Free-range half chicken marinated in turmeric, dried black lime, and cardamom, roasted crisp in the clay tannour.</p>
+                </div>
+              </article>
+
+              <article data-showcase-idx="2" class="showcase-trigger group cursor-pointer h-full rounded-2xl bg-obsidian-850 brass-border-hover overflow-hidden flex flex-col">
+                <div class="overflow-hidden aspect-[16/10] bg-obsidian-950">
+                  <img src="./Australian-Lamb-Mandi-Image--1080x630.jpg" alt="Saha Majlis Feast" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div class="p-6 flex flex-col gap-2.5 flex-1">
+                  <span class="font-mono text-[10px] tracking-[0.2em] text-saffron-400 uppercase">FOR 4–6 GUESTS</span>
+                  <h3 class="font-display text-2xl text-parchment-100" data-i18n="dish3Title">Saha Majlis Feast</h3>
+                  <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="dish3Desc">Dual-cut lamb neck and shoulder crowned with toasted pine nuts, golden raisins, and triple-steamed Peshawari rice.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Panel 2: Haneeth & Madhbi -->
+          <div role="tabpanel" id="panel-haneeth" aria-labelledby="tab-haneeth" tabindex="0" hidden>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <article data-showcase-idx="3" class="showcase-trigger group cursor-pointer h-full rounded-2xl bg-obsidian-850 brass-border-hover overflow-hidden flex flex-col">
+                <div class="overflow-hidden aspect-[16/10] bg-obsidian-950">
+                  <img src="./assets/dish-lamb-haneeth.jpg" alt="Markh-Wrapped Lamb Haneeth" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div class="p-6 flex flex-col gap-2.5 flex-1">
+                  <span class="font-mono text-[10px] tracking-[0.2em] text-saffron-400 uppercase">MARKH LEAF ROAST</span>
+                  <h3 class="font-display text-2xl text-parchment-100" data-i18n="dish4Title">Markh-Wrapped Lamb Haneeth</h3>
+                  <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="dish4Desc">Slow-braised ribs sealed in wild Markh branches for a delicate herbal finish and caramelized crust.</p>
+                </div>
+              </article>
+
+              <article data-showcase-idx="4" class="showcase-trigger group cursor-pointer h-full rounded-2xl bg-obsidian-850 brass-border-hover overflow-hidden flex flex-col">
+                <div class="overflow-hidden aspect-[16/10] bg-obsidian-950">
+                  <img src="./assets/dish-steaming-lamb.jpg" alt="Volcanic Stone Roasted Madhbi" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div class="p-6 flex flex-col gap-2.5 flex-1">
+                  <span class="font-mono text-[10px] tracking-[0.2em] text-saffron-400 uppercase">BASALT STONE GRILL</span>
+                  <h3 class="font-display text-2xl text-parchment-100" data-i18n="dish5Title">Volcanic Stone Madhbi</h3>
+                  <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="dish5Desc">Seared directly on heated volcanic river stones with toasted cumin, coriander seed, and smoked sea salt.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Panel 3: Sides & Sweets -->
+          <div role="tabpanel" id="panel-sides" aria-labelledby="tab-sides" tabindex="0" hidden>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <article data-showcase-idx="5" class="showcase-trigger group cursor-pointer h-full rounded-2xl bg-obsidian-850 brass-border-hover overflow-hidden flex flex-col">
+                <div class="overflow-hidden aspect-[16/10] bg-obsidian-950">
+                  <img src="./assets/dish-kunafa.jpg" alt="Copper Skillet Kunafa" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div class="p-6 flex flex-col gap-2.5 flex-1">
+                  <span class="font-mono text-[10px] tracking-[0.2em] text-saffron-400 uppercase">ORANGE BLOSSOM &amp; ASHTA</span>
+                  <h3 class="font-display text-2xl text-parchment-100" data-i18n="dish6Title">Copper Skillet Kunafa</h3>
+                  <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="dish6Desc">Crisp spun kataifi pastry filled with warm clotted cream, crushed Aleppo pistachios, and light rosewater syrup.</p>
+                </div>
+              </article>
+
+              <article data-showcase-idx="6" class="showcase-trigger group cursor-pointer h-full rounded-2xl bg-obsidian-850 brass-border-hover overflow-hidden flex flex-col">
+                <div class="overflow-hidden aspect-[16/10] bg-obsidian-950">
+                  <img src="./assets/dish-sahawiq-jareesh.jpg" alt="Charred Sahawiq and Najdi Jareesh" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div class="p-6 flex flex-col gap-2.5 flex-1">
+                  <span class="font-mono text-[10px] tracking-[0.2em] text-saffron-400 uppercase">TABLE ACCOMPANIMENTS</span>
+                  <h3 class="font-display text-2xl text-parchment-100" data-i18n="dish7Title">Charred Sahawiq &amp; Najdi Jareesh</h3>
+                  <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="dish7Desc">Stone-ground red chili and cilantro salsa paired with slow-simmered crushed wheat in cultured laban and caramelized kashna.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- =======================================================================
+         SECTION 5: THREE SANCTUARIES ACROSS RIYADH
+         ======================================================================= -->
+    <section id="locations" class="py-20 lg:py-28 bg-obsidian-950">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 reveal">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <span class="font-mono text-[11px] tracking-[0.26em] text-saffron-400 uppercase" data-i18n="locEyebrow">DINE-IN ONLY · RIYADH, SAUDI ARABIA</span>
+            <h2 class="font-display font-light text-4xl sm:text-5xl lg:text-6xl text-parchment-100 leading-[1.05]" data-i18n="locTitle">
+              Three Sanctuaries Across Riyadh
+            </h2>
+            <p class="text-sm sm:text-base text-parchment-300 leading-relaxed font-light" data-i18n="locDesc">
+              Sculpted from desert limestone and dark honed basalt around an open sunken clay-pit hearth—offering quiet architectural seating and private family majlis suites.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl overflow-hidden brass-border relative shadow-[0_32px_80px_-24px_rgba(0,0,0,0.9)]">
+              <img src="./assets/riyadh-sanctuary.jpg" alt="Saha Riyadh dining room interior with Najdi desert limestone arches and sunken clay hearth" class="w-full h-72 sm:h-96 object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950/65 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-6 flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-saffron-400"></span>
+                <span class="font-mono text-[11px] tracking-[0.2em] uppercase text-parchment-100" data-i18n="interiorCaption">AL OLAYA FLAGSHIP · NAJDI LIMESTONE HEARTH</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch reveal">
+          <article class="h-full rounded-2xl bg-obsidian-900 brass-border-hover p-7 flex flex-col justify-between gap-6">
+            <header class="flex flex-col gap-2">
+              <span class="font-mono text-[11px] tracking-[0.2em] text-saffron-400">24.6972° N, 46.6850° E</span>
+              <h3 class="font-display text-3xl text-parchment-100" data-i18n="loc1Title">Al Olaya Flagship</h3>
+              <p class="font-mono text-xs text-parchment-300 tracking-[0.12em]">12:30 PM — 1:00 AM</p>
+            </header>
+            <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="loc1Addr">Prince Muhammad Ibn Abdulaziz Rd (Tahlia), Al Olaya, Riyadh</p>
+            <footer>
+              <a href="https://maps.google.com/?q=24.6972,46.6850" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-saffron-400/45 text-saffron-300 text-xs uppercase tracking-[0.16em] hover:bg-saffron-400 hover:text-obsidian-950 transition-all">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">near_me</span>
+                <span data-i18n="getDirections">Get Directions</span>
+              </a>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-2xl bg-obsidian-900 brass-border-hover p-7 flex flex-col justify-between gap-6">
+            <header class="flex flex-col gap-2">
+              <span class="font-mono text-[11px] tracking-[0.2em] text-saffron-400">24.8015° N, 46.6124° E</span>
+              <h3 class="font-display text-3xl text-parchment-100" data-i18n="loc2Title">Al Malqa Sanctuary</h3>
+              <p class="font-mono text-xs text-parchment-300 tracking-[0.12em]">12:30 PM — 1:30 AM</p>
+            </header>
+            <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="loc2Addr">Anas Ibn Malik Rd, Al Malqa District, North Riyadh</p>
+            <footer>
+              <a href="https://maps.google.com/?q=24.8015,46.6124" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-saffron-400/45 text-saffron-300 text-xs uppercase tracking-[0.16em] hover:bg-saffron-400 hover:text-obsidian-950 transition-all">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">near_me</span>
+                <span data-i18n="getDirections">Get Directions</span>
+              </a>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-2xl bg-obsidian-900 brass-border-hover p-7 flex flex-col justify-between gap-6">
+            <header class="flex flex-col gap-2">
+              <span class="font-mono text-[11px] tracking-[0.2em] text-saffron-400">24.7441° N, 46.6488° E</span>
+              <h3 class="font-display text-3xl text-parchment-100" data-i18n="loc3Title">Al Nakheel Courtyard</h3>
+              <p class="font-mono text-xs text-parchment-300 tracking-[0.12em]">1:00 PM — 12:30 AM</p>
+            </header>
+            <p class="text-sm text-parchment-300 font-light leading-relaxed" data-i18n="loc3Addr">Imam Saud Bin Abdulaziz Rd, Al Nakheel, Riyadh</p>
+            <footer>
+              <a href="https://maps.google.com/?q=24.7441,46.6488" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-saffron-400/45 text-saffron-300 text-xs uppercase tracking-[0.16em] hover:bg-saffron-400 hover:text-obsidian-950 transition-all">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">near_me</span>
+                <span data-i18n="getDirections">Get Directions</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-rule"></div>
+
+    <!-- =======================================================================
+         SECTION 6: GUEST VOICES
+         ======================================================================= -->
+    <section id="feedback" class="py-20 lg:py-28 bg-obsidian-900">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex flex-col gap-3 mb-12 reveal">
+          <span class="font-mono text-[11px] tracking-[0.26em] text-saffron-400 uppercase" data-i18n="fbEyebrow">GUEST VOICES</span>
+          <h2 class="font-display font-light text-4xl sm:text-5xl lg:text-6xl text-parchment-100" data-i18n="fbTitle">From Our Riyadh Tables</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch reveal">
+          <article class="h-full rounded-2xl bg-obsidian-950/70 brass-border p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center gap-1 text-saffron-400" aria-label="5 out of 5 stars">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+              </div>
+              <p class="font-display italic text-2xl text-parchment-100 leading-snug" data-i18n="fb1Quote">
+                “The saffron aroma hits the table before the platter even lands. You can taste the four hours in the clay pit in every grain of rice.”
+              </p>
+            </div>
+            <footer class="pt-4 border-t border-saffron-500/15 flex flex-col gap-1">
+              <span class="text-sm font-medium text-parchment-100" data-i18n="fb1Author">Tariq Al-Mansour</span>
+              <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-saffron-400" data-i18n="fb1Loc">Al Olaya Flagship · Lamb Mandi</span>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-2xl bg-obsidian-950/70 brass-border p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center gap-1 text-saffron-400" aria-label="5 out of 5 stars">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+              </div>
+              <p class="font-display italic text-2xl text-parchment-100 leading-snug" data-i18n="fb2Quote">
+                “Quiet, architectural, and deeply respectful of traditional Saudi hospitality. Our family majlis at Al Malqa is our Friday ritual.”
+              </p>
+            </div>
+            <footer class="pt-4 border-t border-saffron-500/15 flex flex-col gap-1">
+              <span class="text-sm font-medium text-parchment-100" data-i18n="fb2Author">Noura Al-Qahtani</span>
+              <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-saffron-400" data-i18n="fb2Loc">Al Malqa Sanctuary · Majlis Feast</span>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-2xl bg-obsidian-950/70 brass-border p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center gap-1 text-saffron-400" aria-label="5 out of 5 stars">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+              </div>
+              <p class="font-display italic text-2xl text-parchment-100 leading-snug" data-i18n="fb3Quote">
+                “The Markh-wrapped Haneeth and copper skillet Kunafa afterward are unmatched in Riyadh. Truly a modern standard.”
+              </p>
+            </div>
+            <footer class="pt-4 border-t border-saffron-500/15 flex flex-col gap-1">
+              <span class="text-sm font-medium text-parchment-100" data-i18n="fb3Author">Faisal Al-Harbi</span>
+              <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-saffron-400" data-i18n="fb3Loc">Al Nakheel Courtyard · Lamb Haneeth</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER
+       ======================================================================= -->
+  <footer class="bg-obsidian-950 border-t border-saffron-500/15 py-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <span class="font-display text-2xl tracking-[0.14em] text-parchment-100" data-i18n="brandName">SAHA · صحة</span>
+        <span class="w-1 h-1 rounded-full bg-saffron-500/60"></span>
+        <span class="font-mono text-[11px] tracking-[0.16em] uppercase text-parchment-400" data-i18n="footerTag">Riyadh · Dine-In Culinary House</span>
+      </div>
+      <span class="font-mono text-[11px] tracking-[0.14em] text-parchment-400" data-i18n="footerHours">Daily 12:30 PM – 1:00 AM · Walk-ins &amp; Family Majlis</span>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       CINEMA LIGHTBOX MODAL FOR SENSORY CRAFT FILMS
+       ======================================================================= -->
+  <div id="cinema-modal" hidden class="fixed inset-0 z-[70] bg-obsidian-950/92 backdrop-blur-xl flex items-center justify-center p-5">
+    <div class="relative w-full max-w-4xl rounded-3xl overflow-hidden bg-obsidian-900 brass-border shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-saffron-500/15">
+        <span id="cinema-modal-title" class="font-display text-2xl text-parchment-100">Tannour Craft Study</span>
+        <button id="cinema-modal-close" type="button" aria-label="Close cinema view" class="w-9 h-9 rounded-full border border-saffron-500/30 text-parchment-200 hover:border-saffron-300 hover:text-saffron-300 flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="aspect-video bg-obsidian-950">
+        <video id="cinema-modal-video" controls autoplay loop playsinline class="w-full h-full object-cover"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       INTERACTION, 60FPS SPRING 3D ENGINE, EMBER CANVAS & BILINGUAL SCRIPT
+       ======================================================================= -->
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let currentLang = 'en';
+
+      /* ---------------------------------------------------------------------
+         1. STICKY HEADER GLASS TRANSITION
+         --------------------------------------------------------------------- */
+      const header = document.getElementById('site-header');
+      const heroSection = document.getElementById('hero');
+      const updateHeader = () => {
+        if (window.scrollY > 36) {
+          header.classList.add('glass-obsidian', 'border-saffron-500/20');
+          header.classList.remove('border-transparent', 'header-intro-veiled');
+        } else {
+          header.classList.remove('glass-obsidian', 'border-saffron-500/20');
+          header.classList.add('border-transparent');
+          if (heroSection && !heroSection.classList.contains('hero-revealed')) {
+            header.classList.add('header-intro-veiled');
+          }
+        }
+      };
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      /* ---------------------------------------------------------------------
+         2. HERO LAMB-IMPACT CHOREOGRAPHY (5.45s) + SAMAR EMBER CANVAS
+         --------------------------------------------------------------------- */
+      const LAMB_LANDING_TIME = 5.45; // Exact frame where roasted lamb lands on the saffron Mandi rice
+      const heroVideo = document.getElementById('hero-video');
+      const heroVideoToggle = document.getElementById('hero-video-toggle');
+      const heroVideoIcon = document.getElementById('hero-video-icon');
+      const heroVideoLabel = document.getElementById('hero-video-label');
+      const heroIntroProgress = document.getElementById('hero-intro-progress');
+      const heroSkipBtn = document.getElementById('hero-skip-intro');
+      const heroReplayBtn = document.getElementById('hero-replay-intro');
+
+      let heroRevealed = false;
+      let spawnImpactBurst = () => {};
+
+      function revealHero(withImpactPulse = true) {
+        if (heroRevealed || !heroSection) return;
+        heroRevealed = true;
+        heroSection.classList.remove('hero-resetting');
+        heroSection.classList.add('hero-revealed');
+        header.classList.remove('header-intro-veiled');
+        if (heroIntroProgress) {
+          heroIntroProgress.style.transform = 'scaleX(1)';
+        }
+        if (withImpactPulse && !prefersReducedMotion) {
+          heroSection.classList.remove('hero-impact-pulse');
+          void heroSection.offsetWidth; // Force reflow so pulse can replay cleanly
+          heroSection.classList.add('hero-impact-pulse');
+          spawnImpactBurst();
+        }
+      }
+
+      function replayHeroIntro() {
+        if (!heroSection || !heroVideo) return;
+        heroRevealed = false;
+        heroSection.classList.add('hero-resetting');
+        heroSection.classList.remove('hero-revealed', 'hero-impact-pulse');
+        if (window.scrollY <= 36) {
+          header.classList.add('header-intro-veiled');
+        }
+        if (heroIntroProgress) {
+          heroIntroProgress.style.transform = 'scaleX(0)';
+        }
+        heroVideo.currentTime = 0;
+        heroVideo.play().catch(() => {});
+        if (heroVideoIcon && heroVideoLabel) {
+          heroVideoIcon.textContent = 'pause';
+          heroVideoLabel.textContent = i18n[currentLang].pauseFilm;
+        }
+        setTimeout(() => {
+          heroSection.classList.remove('hero-resetting');
+        }, 460);
+      }
+
+      if (prefersReducedMotion) {
+        revealHero(false);
+      } else if (heroVideo) {
+        // Track exact video timestamp every frame so dual-side wings enter the instant the lamb lands!
+        const watchHeroCue = () => {
+          if (!heroRevealed && heroVideo) {
+            const t = heroVideo.currentTime || 0;
+            const pct = Math.max(0, Math.min(1, t / LAMB_LANDING_TIME));
+            if (heroIntroProgress) {
+              heroIntroProgress.style.transform = `scaleX(${pct.toFixed(4)})`;
+            }
+            if (t >= LAMB_LANDING_TIME) {
+              revealHero(true);
+            }
+          }
+          requestAnimationFrame(watchHeroCue);
+        };
+        requestAnimationFrame(watchHeroCue);
+
+        // Reveal immediately if guest starts scrolling down early
+        window.addEventListener('scroll', () => {
+          if (!heroRevealed && window.scrollY > 80) {
+            revealHero(false);
+          }
+        }, { passive: true });
+
+        // Safe fallback if browser blocks autoplay or video fails to start
+        setTimeout(() => {
+          if (!heroRevealed && (heroVideo.paused || heroVideo.readyState < 2)) {
+            revealHero(false);
+          }
+        }, 2200);
+      }
+
+      if (heroSkipBtn) {
+        heroSkipBtn.addEventListener('click', () => revealHero(true));
+      }
+      if (heroReplayBtn) {
+        heroReplayBtn.addEventListener('click', replayHeroIntro);
+      }
+
+      if (heroVideo && heroVideoToggle) {
+        heroVideoToggle.addEventListener('click', () => {
+          if (heroVideo.paused) {
+            heroVideo.play();
+            heroVideoIcon.textContent = 'pause';
+            heroVideoLabel.textContent = i18n[currentLang].pauseFilm;
+          } else {
+            heroVideo.pause();
+            heroVideoIcon.textContent = 'play_arrow';
+            heroVideoLabel.textContent = i18n[currentLang].playFilm;
+          }
+        });
+      }
+
+      // Lightweight GPU-friendly rising Samar ember particles + touchdown spark burst
+      const emberCanvas = document.getElementById('ember-canvas');
+      if (emberCanvas && !prefersReducedMotion) {
+        const ctx = emberCanvas.getContext('2d');
+        let cw = 0, ch = 0;
+        const particles = [];
+        const burstSparks = [];
+        const PARTICLE_COUNT = 34;
+
+        const resizeCanvas = () => {
+          const rect = emberCanvas.getBoundingClientRect();
+          cw = emberCanvas.width = rect.width;
+          ch = emberCanvas.height = rect.height;
+        };
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const spawnParticle = (randomY = false) => ({
+          x: Math.random() * cw,
+          y: randomY ? Math.random() * ch : ch + 10 + Math.random() * 40,
+          r: 0.9 + Math.random() * 2.1,
+          vy: 0.25 + Math.random() * 0.65,
+          vx: (Math.random() - 0.5) * 0.35,
+          drift: Math.random() * Math.PI * 2,
+          alpha: 0.15 + Math.random() * 0.55,
+          hue: Math.random() > 0.38 ? '#E8BA6B' : '#DC6B42',
+        });
+
+        spawnImpactBurst = () => {
+          const cx = cw * 0.5;
+          const cy = ch * 0.56;
+          for (let i = 0; i < 28; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 1.4 + Math.random() * 3.8;
+            burstSparks.push({
+              x: cx + (Math.random() - 0.5) * 90,
+              y: cy + (Math.random() - 0.5) * 30,
+              vx: Math.cos(angle) * speed * 1.45,
+              vy: Math.sin(angle) * speed - 1.5,
+              r: 1.2 + Math.random() * 2.4,
+              life: 1.0,
+              decay: 0.011 + Math.random() * 0.014,
+              hue: Math.random() > 0.3 ? '#F2DDA8' : '#E07544',
+            });
+          }
+        };
+
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(spawnParticle(true));
+
+        let emberFrame = 0;
+        const tickEmbers = () => {
+          emberFrame += 0.015;
+          ctx.clearRect(0, 0, cw, ch);
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y -= p.vy;
+            p.x += p.vx + Math.sin(emberFrame + p.drift) * 0.25;
+            const fade = Math.min(1, p.y / (ch * 0.28)) * Math.min(1, (ch - p.y) / 90);
+            ctx.globalAlpha = Math.max(0, p.alpha * fade);
+            ctx.fillStyle = p.hue;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            if (p.y < -12 || p.x < -20 || p.x > cw + 20) {
+              particles[i] = spawnParticle(false);
+            }
+          }
+
+          for (let i = burstSparks.length - 1; i >= 0; i--) {
+            const s = burstSparks[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vx *= 0.97;
+            s.vy = s.vy * 0.97 - 0.02;
+            s.life -= s.decay;
+            if (s.life <= 0) {
+              burstSparks.splice(i, 1);
+              continue;
+            }
+            ctx.globalAlpha = Math.max(0, s.life * 0.9);
+            ctx.fillStyle = s.hue;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          requestAnimationFrame(tickEmbers);
+        };
+        requestAnimationFrame(tickEmbers);
+      }
+
+      /* ---------------------------------------------------------------------
+         3. BILINGUAL DATA (EN / AR)
+         --------------------------------------------------------------------- */
+      const layersData = {
+        en: [
+          {
+            badge: 'LAYER 01 · AROMATIC CROWN',
+            temp: 'CRISP FINISH',
+            title: 'Saffron & Crispy Aromatics',
+            desc: 'Hand-fried caramelized shallots, toasted Levant pine nuts, fresh coriander, charred black lime, and crimson Qassim saffron threads crown the platter.',
+            origin: 'Qassim Saffron & Pine Nuts',
+            note: 'Floral & Crisp Caramel',
+          },
+          {
+            badge: 'LAYER 02 · CENTERPIECE',
+            temp: '185°C · 4 HRS',
+            title: 'Tannour-Smoked Lamb Shoulder',
+            desc: 'Suspended above glowing Samar wood coals inside our sealed clay pit. Brushed with saffron infusion, crushed black pepper, and green cardamom until the meat yields effortlessly from the bone.',
+            origin: 'Al-Naimi Najdi Lamb',
+            note: 'Samar Smoke & Saffron',
+          },
+          {
+            badge: 'LAYER 03 · FOUNDATION GRAIN',
+            temp: 'STEAMED IN PIT',
+            title: 'Aged Saffron Basmati',
+            desc: 'Extra-long aged Peshawari basmati positioned beneath the lamb rack so every drop of spiced roasting jus perfumes the grains alongside whole cloves and green cardamom.',
+            origin: 'Aged Peshawari Basmati',
+            note: 'Warm Cardamom & Jus',
+          },
+          {
+            badge: 'LAYER 04 · VESSEL',
+            temp: 'HEAT-RETAINING',
+            title: 'Basalt & Hammered Brass Tabasi',
+            desc: 'Custom Najdi serving vessel carved from dense volcanic basalt stone and encircled in hand-hammered antique brass to preserve serving warmth at the table.',
+            origin: 'Handcrafted Saudi Stone',
+            note: 'Thermal Retention',
+          },
+        ],
+        ar: [
+          {
+            badge: 'الطبقة ٠١ · التتويج العطري',
+            temp: 'قرمشة ذهبية',
+            title: 'الزعفران والمقرمشات العطرية',
+            desc: 'بصل مقلي مكرمل، صنوبر محمص، كزبرة طازجة، لومي أسود مشوي وخيوط زعفران القصيم الفاخرة تتوج طبق المندي.',
+            origin: 'زعفران وصنوبر فاخر',
+            note: 'نفحات زهرية ومكرملة',
+          },
+          {
+            badge: 'الطبقة ٠٢ · جوهر الطبق',
+            temp: '١٨٥°م · ٤ ساعات',
+            title: 'كتف لحم مندي مدخن بالتنور',
+            desc: 'يُعلق فوق جمر خشب السمر داخل تنور الطين المغلق، ويُدهن بمنقوع الزعفران والفلفل الأسود والهيل حتى يذوب اللحم عن العظم.',
+            origin: 'لحم نعيمي نجدي طازج',
+            note: 'دخان السمر والزعفران',
+          },
+          {
+            badge: 'الطبقة ٠٣ · أساس الأرز',
+            temp: 'مطهو على البخار',
+            title: 'أرز بسمتي معتق بالزعفران',
+            desc: 'حبات بسمتي طويلة معتقة تُطهى أسفل شبك اللحم لتمتص عصارة الشواء المتبلة مع حبات الهيل والقرنفل الكاملة.',
+            origin: 'أرز بسمتي بيشاوري',
+            note: 'هيل دافئ وعصارة اللحم',
+          },
+          {
+            badge: 'الطبقة ٠٤ · طبق التقديم',
+            temp: 'حافظ للحرارة',
+            title: 'تبسي البازلت والنحاس المطروق',
+            desc: 'طبق تقديم نجدي منحوت يدوياً من حجر البازلت البركاني ومحاط بإطار من النحاس المطروق للحفاظ على حرارة المندي على المائدة.',
+            origin: 'حرفية حجرية سعودية',
+            note: 'ثبات حراري عالٍ',
+          },
+        ],
+      };
+
+      const showcaseDishes = [
+        {
+          img: './assets/dish-royal-lamb-mandi.jpg',
+          en: {
+            cat: 'SIGNATURE MANDI',
+            tag: 'SAMAR WOOD · 4 HRS',
+            title: 'Royal Lamb Shoulder Mandi',
+            desc: 'Whole Al-Naimi Najdi lamb shoulder slow-smoked over desert Samar wood and served atop triple-steamed saffron basmati with charred sahawiq.',
+            method: 'Clay Tannour · 185°C',
+            pairing: 'Charred Sahawiq & Lime',
+          },
+          ar: {
+            cat: 'مندي صحة المميز',
+            tag: 'حطب السمر · ٤ ساعات',
+            title: 'مندي كتف اللحم الملكي',
+            desc: 'كتف لحم نعيمي كامل مدخن على حطب السمر، يُقدم فوق أرز البسمتي بالزعفران مع السحاوق المشوي.',
+            method: 'تنور الطين · ١٨٥°م',
+            pairing: 'سحاوق مشوي ولومي',
+          },
+        },
+        {
+          img: './assets/dish-chicken-mandi.jpg',
+          en: {
+            cat: 'SIGNATURE MANDI',
+            tag: 'CARDAMOM & LIME',
+            title: 'Saffron Chicken Mandi',
+            desc: 'Free-range half chicken marinated in turmeric, dried black lime, and cardamom, roasted crisp in the clay tannour.',
+            method: 'Clay Tannour · 200°C',
+            pairing: 'Dakkus & Pickled Radish',
+          },
+          ar: {
+            cat: 'مندي صحة المميز',
+            tag: 'هيل ولومي أسود',
+            title: 'مندي الدجاج بالزعفران',
+            desc: 'نصف دجاجة متبلة بالكركم واللومي الأسود والهيل، مشوية في تنور الطين حتى تتحمر.',
+            method: 'تنور الطين · ٢٠٠°م',
+            pairing: 'دقوس وفجل مخلل',
+          },
+        },
+        {
+          img: './Australian-Lamb-Mandi-Image--1080x630.jpg',
+          en: {
+            cat: 'SIGNATURE MANDI',
+            tag: 'FOR 4–6 GUESTS',
+            title: 'Saha Majlis Feast',
+            desc: 'Dual-cut lamb neck and shoulder crowned with toasted pine nuts, golden raisins, and triple-steamed Peshawari rice.',
+            method: 'Samar Ember Pit · 5 HRS',
+            pairing: 'Najdi Jareesh & Laban',
+          },
+          ar: {
+            cat: 'مندي صحة المميز',
+            tag: 'لـ ٤–٦ ضيوف',
+            title: 'وليمة مجلس صحة',
+            desc: 'رقبة وكتف لحم نعيمي مع الصنوبر المحمص والزبيب الذهبي وأرز بيشاوري مطهو على البخار.',
+            method: 'حفرة جمر السمر · ٥ ساعات',
+            pairing: 'جريش نجدي ولبن',
+          },
+        },
+        {
+          img: './assets/dish-lamb-haneeth.jpg',
+          en: {
+            cat: 'HANEETH & MADHBI',
+            tag: 'MARKH LEAF ROAST',
+            title: 'Markh-Wrapped Lamb Haneeth',
+            desc: 'Slow-braised ribs sealed in wild Markh branches for a delicate herbal finish and caramelized crust.',
+            method: 'Sealed Markh Pit · 4.5 HRS',
+            pairing: 'Fresh Arugula & Mint',
+          },
+          ar: {
+            cat: 'حنيذ ومظبي',
+            tag: 'شواء أغصان المرخ',
+            title: 'حنيذ لحم بأغصان المرخ',
+            desc: 'أضلاع مطهوة ببطء داخل أغصان المرخ البرية لنكهة عشبية عميقة وقشرة محمرة.',
+            method: 'حفرة المرخ · ٤.٥ ساعات',
+            pairing: 'جرجير ونعناع طازج',
+          },
+        },
+        {
+          img: './assets/dish-steaming-lamb.jpg',
+          en: {
+            cat: 'HANEETH & MADHBI',
+            tag: 'BASALT STONE GRILL',
+            title: 'Volcanic Stone Madhbi',
+            desc: 'Seared directly on heated volcanic river stones with toasted cumin, coriander seed, and smoked sea salt.',
+            method: 'Heated Basalt Stones',
+            pairing: 'Garlic Toum & Lime',
+          },
+          ar: {
+            cat: 'حنيذ ومظبي',
+            tag: 'شواء حجر البازلت',
+            title: 'مظبي على حجر البازلت',
+            desc: 'مشوي مباشرة على أحجار بركانية ساخنة مع الكمون والكزبرة والملح البحري المدخن.',
+            method: 'أحجار البازلت الساخنة',
+            pairing: 'ثومية وليمون مشوي',
+          },
+        },
+        {
+          img: './assets/dish-kunafa.jpg',
+          en: {
+            cat: 'SIDES & SWEETS',
+            tag: 'ORANGE BLOSSOM & ASHTA',
+            title: 'Copper Skillet Kunafa',
+            desc: 'Crisp spun kataifi pastry filled with warm clotted cream, crushed Aleppo pistachios, and light rosewater syrup.',
+            method: 'Hammered Copper Pan',
+            pairing: 'Cardamom Saudi Qahwa',
+          },
+          ar: {
+            cat: 'المقبلات والحلويات',
+            tag: 'ماء الزهر والقشطة',
+            title: 'كنافة النحاس بالفستق',
+            desc: 'كنافة مقرمشة محشوة بالقشطة الدافئة والفستق الحلبي وقطر ماء الورد الخفيف.',
+            method: 'مقلاة النحاس المطروق',
+            pairing: 'قهوة سعودية بالهيل',
+          },
+        },
+        {
+          img: './assets/dish-sahawiq-jareesh.jpg',
+          en: {
+            cat: 'SIDES & SWEETS',
+            tag: 'TABLE ACCOMPANIMENTS',
+            title: 'Charred Sahawiq & Najdi Jareesh',
+            desc: 'Stone-ground red chili and cilantro salsa paired with slow-simmered crushed wheat in cultured laban and caramelized kashna.',
+            method: 'Volcanic Mortar & Slow Simmer',
+            pairing: 'Warm Tannour Khobz',
+          },
+          ar: {
+            cat: 'المقبلات والحلويات',
+            tag: 'مرافقات المائدة',
+            title: 'سحاوق مشوي وجريش نجدي',
+            desc: 'صلصة الفلفل الأحمر والكزبرة المطحونة بالحجر مع الجريش النجدي المطهو باللبن والكشنة المكرملة.',
+            method: 'هاون حجري وطهي هادئ',
+            pairing: 'خبز التنور الساخن',
+          },
+        },
+      ];
+
+      const i18n = {
+        en: {
+          brandName: 'SAHA · صحة',
+          brandSub: 'RIYADH TANNOUR HOUSE',
+          navExploded: '3D Anatomy',
+          navCraft: 'Tannour Craft',
+          navMenu: 'The Menu',
+          navLocations: 'Sanctuaries',
+          navFeedback: 'Guest Voices',
+          heroEyebrow: '24.7136° N · RIYADH · 4-HOUR SAMAR TANNOUR',
+          heroTitle: 'The Architecture of Lamb Mandi',
+          heroSubtitle: 'Four slow-smoked hours beneath Riyadh desert Samar embers. Dissect every aromatic stratum of Saha’s signature platter in interactive 3D—from crimson Qassim saffron threads to hand-carved volcanic basalt.',
+          heroCtaPrimary: 'Explore 3D Anatomy',
+          heroCtaSecondary: 'Watch Tannour Craft',
+          heroTelemetryLabel: 'LIVE HEARTH TELEMETRY',
+          heroWoodLabel: 'EMBER WOOD',
+          heroWoodVal: 'Desert Samar',
+          heroTimeLabel: 'PIT SEAL',
+          heroTimeVal: '240 Minutes',
+          pauseFilm: 'Pause Film',
+          playFilm: 'Play Film',
+          introPlating: 'PLATING IN PROGRESS · RIYADH',
+          skipIntro: 'Skip Intro',
+          replayIntro: 'Replay Intro',
+          scrollCue: 'DESCEND INTO THE PLATTER',
+          anatomyEyebrow: 'INTERACTIVE 3D CULINARY STRATA',
+          anatomyTitle: 'Four Layers of Fire & Fragrance',
+          anatomySub: 'Drag or hover across the obsidian stage to orbit the platter in 3D, scrub the brass slider to assemble every grain into the basalt tabasi, or click any floating stratum to inspect its craft.',
+          btnExploded: 'Exploded 3D',
+          btnAssembled: 'Assembled',
+          btnFilm: 'Plating Film',
+          depthLabel: '3D Separation',
+          stageHint: 'Drag or hover to orbit · Click any layer',
+          elevationAxis: 'AXIS Z',
+          livePlatingCaption: 'LIVE SERVICE · LAYER-BY-LAYER PLATING',
+          return3d: 'Return to 3D',
+          layer1Short: '01 · Spice Crown',
+          layer2Short: '02 · Tannour Lamb',
+          layer3Short: '03 · Saffron Basmati',
+          layer4Short: '04 · Basalt Tabasi',
+          layer1Title: 'Spice Crown',
+          layer2Title: 'Tannour Lamb',
+          layer3Title: 'Saffron Basmati',
+          layer4Title: 'Basalt Tabasi',
+          originLabel: 'Origin',
+          noteLabel: 'Aroma Note',
+          craftEyebrow: 'SENSORY STUDIES · LIVE FROM THE HEARTH',
+          craftTitle: 'Ritual in Three Movements',
+          craftSub: 'Every batch is unsealed from the sunken Riyadh clay pit only moments before service. Select any study to inspect in full cinema view.',
+          craft1Title: 'Cascading Saffron Basmati',
+          craft1Desc: 'Long-aged Peshawari grains fall light and separate onto heated stone, perfumed with saffron stigma, cardamom, and charred chili.',
+          craft2Title: 'Effortless Tannour Yield',
+          craft2Desc: 'A gentle touch parts the caramelized crust to reveal succulent Najdi lamb shoulder steamed solely in its own spiced jus.',
+          craft3Title: 'Samar Smoke & Steam',
+          craft3Desc: 'Delivered piping hot in thermal basalt so the fragrance of roasted coriander, garlic, and desert wood lingers across the table.',
+          menuEyebrow: 'DINE-IN CULINARY ARCHIVE',
+          menuTitle: 'Mandi & Regional Signatures',
+          menuNote: 'Prepared fresh in numbered small batches exclusively for dine-in hospitality across our three Riyadh kitchens.',
+          showcaseHint: 'Hover to tilt in 3D',
+          methodLabel: 'Roast Method',
+          pairingLabel: 'Table Pairing',
+          tabMandi: 'Signature Mandi',
+          tabHaneeth: 'Haneeth & Madhbi',
+          tabSides: 'Sides & Sweets',
+          dish1Title: 'Royal Lamb Shoulder Mandi',
+          dish1Desc: 'Whole Najdi lamb shoulder slow-smoked over desert wood and served atop saffron-infused basmati with charred sahawiq.',
+          dish2Title: 'Saffron Chicken Mandi',
+          dish2Desc: 'Free-range half chicken marinated in turmeric, dried black lime, and cardamom, roasted crisp in the clay tannour.',
+          dish3Title: 'Saha Majlis Feast',
+          dish3Desc: 'Dual-cut lamb neck and shoulder crowned with toasted pine nuts, golden raisins, and triple-steamed Peshawari rice.',
+          dish4Title: 'Markh-Wrapped Lamb Haneeth',
+          dish4Desc: 'Slow-braised ribs sealed in wild Markh branches for a delicate herbal finish and caramelized crust.',
+          dish5Title: 'Volcanic Stone Madhbi',
+          dish5Desc: 'Seared directly on heated volcanic river stones with toasted cumin, coriander seed, and smoked sea salt.',
+          dish6Title: 'Copper Skillet Kunafa',
+          dish6Desc: 'Crisp spun kataifi pastry filled with warm clotted cream, crushed Aleppo pistachios, and light rosewater syrup.',
+          dish7Title: 'Charred Sahawiq & Najdi Jareesh',
+          dish7Desc: 'Stone-ground red chili and cilantro salsa paired with slow-simmered crushed wheat in cultured laban and caramelized kashna.',
+          locEyebrow: 'DINE-IN ONLY · RIYADH, SAUDI ARABIA',
+          locTitle: 'Three Sanctuaries Across Riyadh',
+          locDesc: 'Sculpted from desert limestone and dark honed basalt around an open sunken clay-pit hearth—offering quiet architectural seating and private family majlis suites.',
+          interiorCaption: 'AL OLAYA FLAGSHIP · NAJDI LIMESTONE HEARTH',
+          loc1Title: 'Al Olaya Flagship',
+          loc1Addr: 'Prince Muhammad Ibn Abdulaziz Rd (Tahlia), Al Olaya, Riyadh',
+          loc2Title: 'Al Malqa Sanctuary',
+          loc2Addr: 'Anas Ibn Malik Rd, Al Malqa District, North Riyadh',
+          loc3Title: 'Al Nakheel Courtyard',
+          loc3Addr: 'Imam Saud Bin Abdulaziz Rd, Al Nakheel, Riyadh',
+          getDirections: 'Get Directions',
+          fbEyebrow: 'GUEST VOICES',
+          fbTitle: 'From Our Riyadh Tables',
+          fb1Quote: '“The saffron aroma hits the table before the platter even lands. You can taste the four hours in the clay pit in every grain of rice.”',
+          fb1Author: 'Tariq Al-Mansour',
+          fb1Loc: 'Al Olaya Flagship · Lamb Mandi',
+          fb2Quote: '“Quiet, architectural, and deeply respectful of traditional Saudi hospitality. Our family majlis at Al Malqa is our Friday ritual.”',
+          fb2Author: 'Noura Al-Qahtani',
+          fb2Loc: 'Al Malqa Sanctuary · Majlis Feast',
+          fb3Quote: '“The Markh-wrapped Haneeth and copper skillet Kunafa afterward are unmatched in Riyadh. Truly a modern standard.”',
+          fb3Author: 'Faisal Al-Harbi',
+          fb3Loc: 'Al Nakheel Courtyard · Lamb Haneeth',
+          footerTag: 'Riyadh · Dine-In Culinary House',
+          footerHours: 'Daily 12:30 PM – 1:00 AM · Walk-ins & Family Majlis',
+        },
+        ar: {
+          brandName: 'صحة · SAHA',
+          brandSub: 'بيت المندي والتنور · الرياض',
+          navExploded: 'العرض التفصيلي',
+          navCraft: 'حرفية التنور',
+          navMenu: 'قائمة الطعام',
+          navLocations: 'فروع الرياض',
+          navFeedback: 'آراء الضيوف',
+          heroEyebrow: '٢٤.٧١٣٦° شمالاً · الرياض · ٤ ساعات في تنور السمر',
+          heroTitle: 'هندسة مندي اللحم السعودي',
+          heroSubtitle: 'أربع ساعات من التدخين الهادئ فوق جمر حطب السمر النجدي. استكشف كل طبقة عطرية في طبق صحة المميز بتقنية ثلاثية الأبعاد تفاعلية.',
+          heroCtaPrimary: 'استكشف الطبقات ٣D',
+          heroCtaSecondary: 'شاهد حرفية التنور',
+          heroTelemetryLabel: 'قراءات التنور المباشرة',
+          heroWoodLabel: 'حطب الجمر',
+          heroWoodVal: 'سمر صحراوي',
+          heroTimeLabel: 'إغلاق التنور',
+          heroTimeVal: '٢٤٠ دقيقة',
+          pauseFilm: 'إيقاف الفيلم',
+          playFilm: 'تشغيل الفيلم',
+          introPlating: 'جارٍ التقديم المباشر · الرياض',
+          skipIntro: 'تخطي المقدمة',
+          replayIntro: 'إعادة المشهد',
+          scrollCue: 'استكشف تفاصيل الطبق',
+          anatomyEyebrow: 'الطبقات التفاعلية ثلاثية الأبعاد',
+          anatomyTitle: 'أربع طبقات من النار والعطر',
+          anatomySub: 'اسحب أو مرر المؤشر لتدوير الطبق ثلاثي الأبعاد، أو حرّك شريط النحاس لتجميع كل حبة أرز داخل تبسي البازلت.',
+          btnExploded: 'مفكك ٣D',
+          btnAssembled: 'مجمّع',
+          btnFilm: 'فيلم التقديم',
+          depthLabel: 'تباعد الطبقات',
+          stageHint: 'اسحب أو مرر للتدوير · اضغط على أي طبقة',
+          elevationAxis: 'المحور Z',
+          livePlatingCaption: 'تقديم مباشر · تجميع الطبقات',
+          return3d: 'العودة إلى ٣D',
+          layer1Short: '٠١ · التتويج العطري',
+          layer2Short: '٠٢ · لحم التنور',
+          layer3Short: '٠٣ · أرز الزعفران',
+          layer4Short: '٠٤ · تبسي البازلت',
+          layer1Title: 'التتويج العطري',
+          layer2Title: 'لحم التنور',
+          layer3Title: 'أرز الزعفران',
+          layer4Title: 'تبسي البازلت',
+          originLabel: 'المصدر',
+          noteLabel: 'النكهة العطرية',
+          craftEyebrow: 'مشاهد حسية مباشرة من التنور',
+          craftTitle: 'طقوس الضيافة في ثلاث حركات',
+          craftSub: 'يُفتح تنور الطين قبل لحظات من التقديم فقط. اضغط على أي مشهد للمشاهدة السينمائية الكاملة.',
+          craft1Title: 'انسياب أرز الزعفران',
+          craft1Desc: 'حبات أرز بيشاوري معتقة تتساقط نثرية فوق الحجر الساخن، معطرة بخيوط الزعفران والهيل.',
+          craft2Title: 'طراوة تنور لا تُضاهى',
+          craft2Desc: 'لمسة خفيفة تكشف طراوة كتف النعيمي المطهو ببطء في عصارته المتبلة لمدة أربع ساعات.',
+          craft3Title: 'دخان السمر وبخار التقديم',
+          craft3Desc: 'يُقدم ساخناً في حجر البازلت ليملأ عبق الكزبرة وحطب السمر أرجاء المائدة.',
+          menuEyebrow: 'قائمة الضيافة داخل المطعم',
+          menuTitle: 'المندي والأطباق التراثية',
+          menuNote: 'تُحضر طازجة بدفعات يومية محدودة لضيافة الصالات والمجالس في فروعنا بالرياض.',
+          showcaseHint: 'مرر المؤشر للإمالة ثلاثية الأبعاد',
+          methodLabel: 'طريقة الطهي',
+          pairingLabel: 'المرافقات',
+          tabMandi: 'مندي صحة المميز',
+          tabHaneeth: 'حنيذ ومظبي',
+          tabSides: 'المقبلات والحلويات',
+          dish1Title: 'مندي كتف اللحم الملكي',
+          dish1Desc: 'كتف لحم نعيمي كامل مدخن على حطب السمر، يُقدم فوق أرز البسمتي بالزعفران مع السحاوق المشوي.',
+          dish2Title: 'مندي الدجاج بالزعفران',
+          dish2Desc: 'نصف دجاجة متبلة بالكركم واللومي الأسود والهيل، مشوية في تنور الطين حتى تتحمر.',
+          dish3Title: 'وليمة مجلس صحة',
+          dish3Desc: 'رقبة وكتف لحم نعيمي مع الصنوبر المحمص والزبيب الذهبي وأرز بيشاوري مطهو على البخار.',
+          dish4Title: 'حنيذ لحم بأغصان المرخ',
+          dish4Desc: 'أضلاع مطهوة ببطء داخل أغصان المرخ البرية لنكهة عشبية عميقة وقشرة محمرة.',
+          dish5Title: 'مظبي على حجر البازلت',
+          dish5Desc: 'مشوي مباشرة على أحجار بركانية ساخنة مع الكمون والكزبرة والملح البحري المدخن.',
+          dish6Title: 'كنافة النحاس بالفستق',
+          dish6Desc: 'كنافة مقرمشة محشوة بالقشطة الدافئة والفستق الحلبي وقطر ماء الورد الخفيف.',
+          dish7Title: 'سحاوق مشوي وجريش نجدي',
+          dish7Desc: 'صلصة الفلفل الأحمر والكزبرة المطحونة بالحجر مع الجريش النجدي المطهو باللبن والكشنة المكرملة.',
+          locEyebrow: 'للضيافة داخل المطعم · الرياض',
+          locTitle: 'ثلاثة فروع في قلب الرياض',
+          locDesc: 'مبنية من الحجر الجيري النجدي والبازلت الداكن حول تنور طيني مفتوح، مع جلسات هادئة وأجنحة مجالس عائلية خاصة.',
+          interiorCaption: 'فرع العليا الرئيسي · صالة الحجر النجدي',
+          loc1Title: 'فرع العليا الرئيسي',
+          loc1Addr: 'طريق الأمير محمد بن عبدالعزيز (التحلية)، العليا، الرياض',
+          loc2Title: 'فرع الملقا',
+          loc2Addr: 'طريق أنس بن مالك، حي الملقا، شمال الرياض',
+          loc3Title: 'فرع النخيل',
+          loc3Addr: 'طريق الإمام سعود بن عبدالعزيز، حي النخيل، الرياض',
+          getDirections: 'الاتجاهات على الخريطة',
+          fbEyebrow: 'آراء ضيوفنا',
+          fbTitle: 'من موائد الرياض',
+          fb1Quote: '«رائحة الزعفران تصل إلى الطاولة قبل وصول الطبق. تشعر بطعم الأربع ساعات في التنور في كل حبة أرز.»',
+          fb1Author: 'طارق المنصور',
+          fb1Loc: 'فرع العليا · مندي لحم',
+          fb2Quote: '«هدوء معماري وضيافة سعودية أصيلة. مجلس العائلة في فرع الملقا أصبح طقسنا الأسبوعي كل جمعة.»',
+          fb2Author: 'نورة القحطاني',
+          fb2Loc: 'فرع الملقا · وليمة المجلس',
+          fb3Quote: '«حنيذ المرخ والكنافة في مقلاة النحاس لا مثيل لهما في الرياض. معيار حديث حقيقي.»',
+          fb3Author: 'فيصل الحربي',
+          fb3Loc: 'فرع النخيل · حنيذ لحم',
+          footerTag: 'الرياض · بيت الضيافة والمندي',
+          footerHours: 'يومياً ١٢:٣٠ ظهراً – ١:٠٠ صباحاً · جلسات أفراد وعائلات',
+        },
+      };
+
+      /* ---------------------------------------------------------------------
+         4. UNIFIED 60FPS SPRING PHYSICS 3D EXPLODED PLATTER ENGINE
+         --------------------------------------------------------------------- */
+      const stageViewport = document.getElementById('stage-viewport');
+      const stageRig = document.getElementById('stage-rig');
+      const floorShadow = document.getElementById('floor-shadow');
+      const compassRing = document.getElementById('compass-ring');
+      const stageAngleReadout = document.getElementById('stage-angle-readout');
+      const stageSteam = document.getElementById('stage-steam');
+      const lambLayerImg = document.getElementById('lamb-layer-img');
+
+      const layerButtons = Array.from(document.querySelectorAll('.layer-3d-object'));
+      const layerPills = Array.from(document.querySelectorAll('.layer-pill'));
+      const calloutPins = Array.from(document.querySelectorAll('.callout-pin'));
+
+      const explodeRange = document.getElementById('explode-range');
+      const explodePct = document.getElementById('explode-pct');
+      const btnExploded = document.getElementById('btn-mode-exploded');
+      const btnAssembled = document.getElementById('btn-mode-assembled');
+      const btnFilm = document.getElementById('btn-mode-film');
+      const btnReset = document.getElementById('btn-reset-3d');
+      const btnBackTo3d = document.getElementById('btn-back-to-3d');
+      const platingOverlay = document.getElementById('plating-film-overlay');
+      const stagePlatingVideo = document.getElementById('stage-plating-video');
+
+      const inspectorBadge = document.getElementById('inspector-badge');
+      const inspectorTemp = document.getElementById('inspector-temp');
+      const inspectorBody = document.getElementById('inspector-body');
+      const inspectorTitle = document.getElementById('inspector-title');
+      const inspectorDesc = document.getElementById('inspector-desc');
+      const inspectorOrigin = document.getElementById('inspector-origin');
+      const inspectorNote = document.getElementById('inspector-note');
+
+      // Physics state (smoothly lerped every animation frame — zero CSS transition fighting!)
+      const BASE_ROT_X = 52;
+      const BASE_ROT_Z = -8;
+      let activeLayer = 1;
+      let viewMode = 'exploded'; // 'exploded' | 'assembled' | 'film'
+
+      let targetSep = prefersReducedMotion ? 0.85 : 0.0; // Starts assembled, then blooms smoothly once visible!
+      let currentSep = targetSep;
+
+      let targetOrbitX = 0; // offset from BASE_ROT_X
+      let targetOrbitY = 0; // Y rotation / Z twist
+      let currentOrbitX = 0;
+      let currentOrbitY = 0;
+
+      let dragActive = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragBaseX = 0;
+      let dragBaseY = 0;
+      let dragMoved = false;
+      let isHoveringStage = false;
+
+      // Exact anatomical Z heights (along platter normal) for assembled (0) vs exploded (1):
+      // Index: 0=Spice Crown (top), 1=Tannour Lamb, 2=Saffron Rice, 3=Basalt Tabasi (bottom)
+      const assembledZ = [38, 24, 10, 0];
+      const explodedZ  = [170, 74, -18, -104];
+
+      function setModeButtonStyles(mode) {
+        viewMode = mode;
+        const buttons = [
+          { el: btnExploded, key: 'exploded' },
+          { el: btnAssembled, key: 'assembled' },
+          { el: btnFilm, key: 'film' },
+        ];
+        buttons.forEach(({ el, key }) => {
+          if (key === mode) {
+            el.classList.add('bg-gradient-to-r', 'from-saffron-500', 'to-saffron-400', 'text-obsidian-950');
+            el.classList.remove('text-parchment-300', 'hover:text-parchment-100');
+          } else {
+            el.classList.remove('bg-gradient-to-r', 'from-saffron-500', 'to-saffron-400', 'text-obsidian-950');
+            el.classList.add('text-parchment-300', 'hover:text-parchment-100');
+          }
+        });
+
+        if (mode === 'film') {
+          platingOverlay.classList.remove('is-hidden');
+          stagePlatingVideo.currentTime = 0;
+          stagePlatingVideo.play().catch(() => {});
+        } else {
+          platingOverlay.classList.add('is-hidden');
+          stagePlatingVideo.pause();
+        }
+      }
+
+      function setSeparationUI(pct, syncMode = true) {
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        targetSep = clamped / 100;
+        explodeRange.value = String(clamped);
+        explodeRange.style.setProperty('--range-progress', `${clamped}%`);
+        explodePct.textContent = `${clamped}%`;
+        if (syncMode) {
+          setModeButtonStyles(clamped <= 20 ? 'assembled' : 'exploded');
+        }
+      }
+
+      function selectLayer(idx, animateText = true) {
+        activeLayer = idx;
+        const data = layersData[currentLang][idx];
+
+        const applyCopy = () => {
+          inspectorBadge.textContent = data.badge;
+          inspectorTemp.textContent = data.temp;
+          inspectorTitle.textContent = data.title;
+          inspectorDesc.textContent = data.desc;
+          inspectorOrigin.textContent = data.origin;
+          inspectorNote.textContent = data.note;
+        };
+
+        if (animateText && !prefersReducedMotion) {
+          inspectorBody.classList.add('is-swapping');
+          setTimeout(() => {
+            applyCopy();
+            inspectorBody.classList.remove('is-swapping');
+          }, 150);
+        } else {
+          applyCopy();
+        }
+
+        layerButtons.forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.dataset.layerIndex) === idx);
+        });
+
+        calloutPins.forEach((pin) => {
+          const isAct = Number(pin.dataset.calloutIdx) === idx;
+          pin.classList.toggle('is-active', isAct);
+          const lbl = pin.querySelector('span:last-child');
+          if (lbl) {
+            lbl.classList.toggle('text-saffron-300', isAct);
+            lbl.classList.toggle('text-parchment-200', !isAct);
+          }
+        });
+
+        layerPills.forEach((pill, i) => {
+          const num = pill.querySelector('.layer-num');
+          if (i === idx) {
+            pill.classList.add('bg-obsidian-800', 'border-saffron-400/75', 'shadow-[0_0_24px_-8px_rgba(201,151,70,0.45)]');
+            pill.classList.remove('bg-obsidian-850/90', 'border-saffron-500/15');
+            if (num) {
+              num.classList.add('text-saffron-300');
+              num.classList.remove('text-parchment-400');
+            }
+          } else {
+            pill.classList.remove('bg-obsidian-800', 'border-saffron-400/75', 'shadow-[0_0_24px_-8px_rgba(201,151,70,0.45)]');
+            pill.classList.add('bg-obsidian-850/90', 'border-saffron-500/15');
+            if (num) {
+              num.classList.remove('text-saffron-300');
+              num.classList.add('text-parchment-400');
+            }
+          }
+        });
+      }
+
+      // Pointer Drag + Hover Orbit on 3D Stage
+      if (stageViewport) {
+        stageViewport.addEventListener('pointerdown', (e) => {
+          if (viewMode === 'film') return;
+          if (e.target.closest('.callout-pin')) return;
+          dragActive = true;
+          dragMoved = false;
+          dragStartX = e.clientX;
+          dragStartY = e.clientY;
+          dragBaseX = targetOrbitX;
+          dragBaseY = targetOrbitY;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (dragActive) {
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            if (Math.hypot(dx, dy) > 5) dragMoved = true;
+            targetOrbitY = Math.max(-28, Math.min(28, dragBaseY + dx * 0.14));
+            targetOrbitX = Math.max(-18, Math.min(18, dragBaseX - dy * 0.12));
+          }
+        });
+
+        window.addEventListener('pointerup', () => {
+          dragActive = false;
+        });
+
+        stageViewport.addEventListener('mousemove', (e) => {
+          if (dragActive || viewMode === 'film') return;
+          isHoveringStage = true;
+          const rect = stageViewport.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          targetOrbitY = nx * 24;
+          targetOrbitX = -ny * 14;
+        });
+
+        stageViewport.addEventListener('mouseleave', () => {
+          isHoveringStage = false;
+          if (!dragActive) {
+            targetOrbitX = 0;
+            targetOrbitY = 0;
+          }
+        });
+      }
+
+      // 60FPS Unified Render Loop
+      let startTime = performance.now();
+      function render3DStage(now) {
+        const t = (now - startTime) * 0.001;
+
+        // Silky spring interpolation (exponential smoothing)
+        const lerpRate = prefersReducedMotion ? 1 : 0.085;
+        currentSep += (targetSep - currentSep) * lerpRate;
+        currentOrbitX += (targetOrbitX - currentOrbitX) * 0.09;
+        currentOrbitY += (targetOrbitY - currentOrbitY) * 0.09;
+
+        // Subtle alive ambient sway when idle
+        const idleX = (!isHoveringStage && !dragActive && !prefersReducedMotion) ? Math.sin(t * 0.65) * 2.4 : 0;
+        const idleY = (!isHoveringStage && !dragActive && !prefersReducedMotion) ? Math.cos(t * 0.52) * 3.8 : 0;
+
+        const rotX = BASE_ROT_X + currentOrbitX + idleX;
+        const rotY = currentOrbitY + idleY;
+        const rotZ = BASE_ROT_Z + rotY * 0.25;
+
+        // Vertical framing shift so the exploded stack stays dead-center visually
+        const verticalCenterShift = -16 * currentSep;
+        stageRig.style.transform = `translate3d(0, ${verticalCenterShift.toFixed(2)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${(rotY * 0.42).toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg)`;
+
+        if (stageAngleReadout) {
+          stageAngleReadout.textContent = `${Math.round(rotX)}° · ${Math.round(rotZ)}°`;
+        }
+
+        // Dynamic table compass & floor shadow below bottom tabasi
+        const baseBottomZ = assembledZ[3] + (explodedZ[3] - assembledZ[3]) * currentSep;
+        if (compassRing) {
+          compassRing.style.transform = `translate3d(0, 0, ${(baseBottomZ - 14).toFixed(1)}px) scale(${(1.06 + currentSep * 0.08).toFixed(3)})`;
+          compassRing.style.opacity = String((0.35 + currentSep * 0.55).toFixed(2));
+        }
+        if (floorShadow) {
+          const shadowBlur = 12 + currentSep * 28;
+          const shadowScale = 0.96 + currentSep * 0.16;
+          floorShadow.style.transform = `translate3d(0, 0, ${(baseBottomZ - 18).toFixed(1)}px) scale(${shadowScale.toFixed(3)})`;
+          floorShadow.style.filter = `blur(${shadowBlur.toFixed(1)}px)`;
+          floorShadow.style.opacity = String((0.92 - currentSep * 0.34).toFixed(2));
+        }
+
+        // Steam fades slightly when looking purely at bottom basalt vessel, richest on lamb/assembled
+        if (stageSteam) {
+          stageSteam.style.opacity = activeLayer === 3 && currentSep > 0.5 ? '0.25' : '0.85';
+        }
+
+        const sinRotX = Math.sin((rotX * Math.PI) / 180);
+
+        layerButtons.forEach((btn) => {
+          const idx = Number(btn.dataset.layerIndex);
+          const isSelected = idx === activeLayer;
+
+          // Smoothly interpolate Z elevation
+          let z = assembledZ[idx] + (explodedZ[idx] - assembledZ[idx]) * currentSep;
+
+          // Gentle organic levitation bobbing ONLY when exploded (dampens smoothly to 0 when assembled!)
+          const bob = prefersReducedMotion ? 0 : Math.sin(t * 1.65 + idx * 1.15) * 4.5 * currentSep;
+          z += bob;
+
+          // Active focus lift when exploded
+          if (isSelected && currentSep > 0.25) {
+            z += 8 * currentSep;
+          }
+
+          // Scale: slight emphasis on selected stratum when exploded; exact nested fit when assembled
+          const baseScale = isSelected ? (1 + 0.045 * currentSep) : (1 - 0.025 * currentSep);
+
+          // Opacity: all 100% solid when assembled; gentle spotlight depth when exploded
+          const opacity = currentSep < 0.2 ? 1 : (isSelected ? 1 : 0.78 + (1 - currentSep) * 0.22);
+
+          // Subtle shadow cast downward onto layer below
+          const dropY = 8 + currentSep * 22;
+          const dropBlur = 10 + currentSep * 18;
+          const glowStr = isSelected && currentSep > 0.2
+            ? `drop-shadow(0 ${dropY.toFixed(1)}px ${dropBlur.toFixed(1)}px rgba(0,0,0,0.88)) drop-shadow(0 0 22px rgba(227,190,115,0.28))`
+            : `drop-shadow(0 ${dropY.toFixed(1)}px ${dropBlur.toFixed(1)}px rgba(0,0,0,0.82))`;
+
+          btn.style.transform = `translate3d(0, 0, ${z.toFixed(2)}px) scale(${baseScale.toFixed(4)})`;
+          btn.style.zIndex = String((4 - idx) * 10);
+
+          // Apply opacity & dynamic drop-shadow directly on the <img> (keeps preserve-3d intact in Safari/Chrome!)
+          const imgEl = btn.querySelector('img');
+          if (imgEl) {
+            imgEl.style.opacity = opacity.toFixed(3);
+            imgEl.style.filter = glowStr;
+          }
+
+          // Compensate foreshortening on the 3/4-angle roasted lamb shoulder strictly in-plane (zero Z-clipping!)
+          if (idx === 1 && lambLayerImg) {
+            const cosTilt = Math.max(0.45, Math.cos((rotX * Math.PI) / 180));
+            const heightComp = Math.min(1.52, 0.86 / cosTilt);
+            const counterRotZ = -(rotZ * 0.45);
+            lambLayerImg.style.transform = `rotateZ(${counterRotZ.toFixed(2)}deg) scaleY(${heightComp.toFixed(3)}) translateY(-4px)`;
+          }
+
+          // Sync 2D architectural callout pin vertically to the layer's exact projected screen height
+          const pin = calloutPins.find((p) => Number(p.dataset.calloutIdx) === idx);
+          if (pin) {
+            const screenOffsetY = verticalCenterShift - z * sinRotX;
+            pin.style.transform = `translate3d(0, calc(-50% + ${screenOffsetY.toFixed(1)}px), 0)`;
+            pin.style.opacity = String(Math.max(0, Math.min(1, (currentSep - 0.14) * 2.4)).toFixed(2));
+            pin.style.pointerEvents = currentSep > 0.22 ? 'auto' : 'none';
+          }
+        });
+
+        requestAnimationFrame(render3DStage);
+      }
+
+      // Wire 3D Controls
+      explodeRange.addEventListener('input', (e) => {
+        setSeparationUI(Number(e.target.value), true);
+      });
+
+      btnExploded.addEventListener('click', () => {
+        setSeparationUI(85, true);
+      });
+
+      btnAssembled.addEventListener('click', () => {
+        setSeparationUI(0, true);
+      });
+
+      btnFilm.addEventListener('click', () => {
+        setModeButtonStyles('film');
+      });
+
+      btnBackTo3d.addEventListener('click', () => {
+        setSeparationUI(85, true);
+      });
+
+      btnReset.addEventListener('click', () => {
+        targetOrbitX = 0;
+        targetOrbitY = 0;
+        setSeparationUI(85, true);
+        selectLayer(1, true);
+      });
+
+      layerButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (dragMoved) return; // Ignore accidental click at end of 3D drag
+          selectLayer(Number(btn.dataset.layerIndex), true);
+        });
+      });
+
+      calloutPins.forEach((pin) => {
+        pin.addEventListener('click', () => {
+          selectLayer(Number(pin.dataset.calloutIdx), true);
+        });
+      });
+
+      layerPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          if (viewMode === 'film') setModeButtonStyles(targetSep <= 0.2 ? 'assembled' : 'exploded');
+          selectLayer(Number(pill.dataset.selectLayer), true);
+        });
+      });
+
+      // Trigger smooth assembled -> exploded bloom the first time the 3D stage enters viewport!
+      let hasBloomed = prefersReducedMotion;
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const stageObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !hasBloomed) {
+                hasBloomed = true;
+                setTimeout(() => setSeparationUI(85, true), 260);
+                stageObserver.disconnect();
+              }
+            });
+          },
+          { threshold: 0.25 }
+        );
+        stageObserver.observe(stageViewport);
+      } else {
+        setSeparationUI(85, true);
+      }
+
+      selectLayer(1, false);
+      requestAnimationFrame(render3DStage);
+
+      /* ---------------------------------------------------------------------
+         5. SENSORY CRAFT CINEMA LIGHTBOX MODAL
+         --------------------------------------------------------------------- */
+      const cinemaModal = document.getElementById('cinema-modal');
+      const cinemaVideo = document.getElementById('cinema-modal-video');
+      const cinemaTitle = document.getElementById('cinema-modal-title');
+      const cinemaClose = document.getElementById('cinema-modal-close');
+
+      document.querySelectorAll('.cinema-trigger').forEach((card) => {
+        card.addEventListener('click', () => {
+          const src = card.getAttribute('data-cinema-video');
+          const title = currentLang === 'ar'
+            ? card.getAttribute('data-cinema-title-ar')
+            : card.getAttribute('data-cinema-title-en');
+          cinemaTitle.textContent = title;
+          cinemaVideo.src = src;
+          cinemaModal.hidden = false;
+          cinemaVideo.play().catch(() => {});
+        });
+      });
+
+      const closeCinemaModal = () => {
+        cinemaVideo.pause();
+        cinemaVideo.removeAttribute('src');
+        cinemaModal.hidden = true;
+      };
+      cinemaClose.addEventListener('click', closeCinemaModal);
+      cinemaModal.addEventListener('click', (e) => {
+        if (e.target === cinemaModal) closeCinemaModal();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !cinemaModal.hidden) closeCinemaModal();
+      });
+
+      /* ---------------------------------------------------------------------
+         6. INTERACTIVE 3D MENU SHOWCASE WITH SPECULAR LIGHT GLARE & TABS
+         --------------------------------------------------------------------- */
+      let showcaseIdx = 0;
+      const menu3dCard = document.getElementById('menu-3d-card');
+      const showcaseImg = document.getElementById('showcase-img');
+      const showcaseTag = document.getElementById('showcase-tag');
+      const showcaseIndexEl = document.getElementById('showcase-index');
+      const showcaseCategory = document.getElementById('showcase-category');
+      const showcaseCopy = document.getElementById('showcase-copy');
+      const showcaseTitle = document.getElementById('showcase-title');
+      const showcaseDesc = document.getElementById('showcase-desc');
+      const showcaseMethod = document.getElementById('showcase-method');
+      const showcasePairing = document.getElementById('showcase-pairing');
+      const showcasePrev = document.getElementById('showcase-prev');
+      const showcaseNext = document.getElementById('showcase-next');
+
+      function renderShowcase(idx, animate = true) {
+        showcaseIdx = (idx + showcaseDishes.length) % showcaseDishes.length;
+        const dish = showcaseDishes[showcaseIdx];
+        const copy = dish[currentLang];
+
+        const apply = () => {
+          showcaseImg.src = dish.img;
+          showcaseImg.alt = copy.title;
+          showcaseTag.textContent = copy.tag;
+          showcaseIndexEl.textContent = `0${showcaseIdx + 1} / 0${showcaseDishes.length}`;
+          showcaseCategory.textContent = copy.cat;
+          showcaseTitle.textContent = copy.title;
+          showcaseDesc.textContent = copy.desc;
+          showcaseMethod.textContent = copy.method;
+          showcasePairing.textContent = copy.pairing;
+        };
+
+        if (animate && !prefersReducedMotion) {
+          showcaseCopy.classList.add('is-swapping');
+          showcaseImg.style.opacity = '0.25';
+          setTimeout(() => {
+            apply();
+            showcaseCopy.classList.remove('is-swapping');
+            showcaseImg.style.opacity = '1';
+          }, 160);
+        } else {
+          apply();
+        }
+      }
+
+      // Silky 60fps lerp tilt + dynamic specular light reflection for Menu 3D Card
+      if (menu3dCard && !prefersReducedMotion) {
+        let mTargetX = 0, mTargetY = 0, mCurX = 0, mCurY = 0, mScaleTarget = 1, mScaleCur = 1;
+        menu3dCard.addEventListener('mousemove', (e) => {
+          const rect = menu3dCard.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          mTargetY = (px - 0.5) * 18;
+          mTargetX = -(py - 0.5) * 14;
+          mScaleTarget = 1.025;
+          menu3dCard.classList.add('is-tilting');
+          menu3dCard.style.setProperty('--glare-x', `${(px * 100).toFixed(1)}%`);
+          menu3dCard.style.setProperty('--glare-y', `${(py * 100).toFixed(1)}%`);
+        });
+        menu3dCard.addEventListener('mouseleave', () => {
+          mTargetX = 0;
+          mTargetY = 0;
+          mScaleTarget = 1;
+          menu3dCard.classList.remove('is-tilting');
+        });
+        const tickMenuCard = () => {
+          mCurX += (mTargetX - mCurX) * 0.1;
+          mCurY += (mTargetY - mCurY) * 0.1;
+          mScaleCur += (mScaleTarget - mScaleCur) * 0.1;
+          menu3dCard.style.transform = `rotateX(${mCurX.toFixed(2)}deg) rotateY(${mCurY.toFixed(2)}deg) scale(${mScaleCur.toFixed(4)})`;
+          requestAnimationFrame(tickMenuCard);
+        };
+        requestAnimationFrame(tickMenuCard);
+      }
+
+      showcasePrev.addEventListener('click', () => renderShowcase(showcaseIdx - 1, true));
+      showcaseNext.addEventListener('click', () => renderShowcase(showcaseIdx + 1, true));
+      document.querySelectorAll('.showcase-trigger').forEach((card) => {
+        card.addEventListener('click', () => {
+          renderShowcase(Number(card.dataset.showcaseIdx), true);
+          menu3dCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      // Menu Category Tabs
+      const tabs = Array.from(document.querySelectorAll('.menu-tab'));
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            const isTarget = t === tab;
+            t.setAttribute('aria-selected', String(isTarget));
+            t.setAttribute('tabindex', isTarget ? '0' : '-1');
+            const panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !isTarget;
+            if (isTarget) {
+              t.classList.add('bg-gradient-to-r', 'from-saffron-500', 'to-saffron-400', 'text-obsidian-950');
+              t.classList.remove('text-parchment-300', 'hover:text-parchment-100');
+            } else {
+              t.classList.remove('bg-gradient-to-r', 'from-saffron-500', 'to-saffron-400', 'text-obsidian-950');
+              t.classList.add('text-parchment-300', 'hover:text-parchment-100');
+            }
+          });
+        });
+      });
+
+      renderShowcase(0, false);
+
+      /* ---------------------------------------------------------------------
+         7. SCROLL REVEAL OBSERVER
+         --------------------------------------------------------------------- */
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ---------------------------------------------------------------------
+         8. BILINGUAL EN / AR (RTL) TOGGLE
+         --------------------------------------------------------------------- */
+      const langToggle = document.getElementById('lang-toggle');
+      const langLabel = document.getElementById('lang-label');
+      langToggle.addEventListener('click', () => {
+        currentLang = currentLang === 'en' ? 'ar' : 'en';
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        langLabel.textContent = currentLang === 'en' ? 'العربية' : 'English';
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (i18n[currentLang][key]) {
+            el.textContent = i18n[currentLang][key];
+          }
+        });
+
+        if (heroVideo && heroVideoLabel) {
+          heroVideoLabel.textContent = heroVideo.paused ? i18n[currentLang].playFilm : i18n[currentLang].pauseFilm;
+        }
+        selectLayer(activeLayer, false);
+        renderShowcase(showcaseIdx, false);
+      });
+    })();
+  </script>
+</body>
+</html>
